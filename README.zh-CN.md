@@ -82,6 +82,11 @@
 - **预算可选币种**：每条预算现在同时存金额和录入币种。「设置 → 预算」顶部有全局「默认预算币种」（跟随基准币种，或固定 SGD / CNY / MYR / JPY），新增/编辑对话框可再单独换币种。列表主值显示预算自身币种的金额，与基准不同时附「≈ 基准值」；和本月支出比较时仍换算到基准。旧预算按 SGD 读取（与原来的存储口径一致）
 - **历史账目按入账时汇率锁定**：每笔账新增 `rateToSgd` 汇率快照，汇总、趋势、年报、预算进度都用它换算，之后改汇率不会改写过去的金额。旧版本记的账在升级后首次启动时按「当时的汇率」一次性锁定（历史上真实的汇率没有记录，只能这样处理）。编辑时只有金额或币种变了才重取快照；导出会带上快照，备份恢复后历史金额也不会被重新换算
 
+### v4.0 — 视觉焕新：明亮风格 + 10 套可选配色
+- **明亮视觉系统**：渐变底、斜切角卡片、Emoji 头像、胶囊筛选，总览/设置/明细布局重新分区；本版不含新记账功能
+- **10 套配色**：设置 → 外观里可在 10 套三色配色间切换，默认仍是黑白灰中性方案，选择持久化保存
+- **布局冒烟检查**：窄屏（iPhone SE / 360dp）布局测试覆盖总览、明细、设置、录入面板与详情面板；配色对比度按 WCAG 相对亮度比校验
+
 ## 技术栈
 
 | 用途 | 选型 |
@@ -118,14 +123,16 @@ test/
 ├── rule_and_icon_test.dart         # 周期规则月末夹取、分类图标校验
 ├── currency_base_test.dart         # 基准币种交叉换算、符号回退、setBase 语义、JPY 种子、预算币种
 ├── v3_4_1_test.dart                # 汇率快照（冻结 + 迁移）、今日待记消隐、预算币种界面
-└── widget_test.dart                # UI 交互流（录入闭环、编辑确认、删除分类、月度总结、搜索、深色模式、趋势区间、货币页）
+├── palette_contrast_test.dart     # 10 套配色的 WCAG 对比度校验
+├── ui_layout_smoke_test.dart       # 窄屏溢出冒烟：总览 / 明细 / 设置 / 录入与详情面板
+└── widget_test.dart                # UI 交互流（录入闭环、编辑确认、删除分类、月度总结、搜索、深色模式、趋势区间、货币页、配色切换）
 ```
 
 ## 下载
 
 | 平台 | 文件 | 安装方式 |
 |---|---|---|
-| 安卓 | [SpentTracker-3.4.1-android.apk](https://github.com/chickendqwd/Spent_Tracker/releases/latest/download/SpentTracker-3.4.1-android.apk)（arm64，20 MB） | 传到手机直接打开安装，按提示允许「安装未知来源应用」 |
+| 安卓 | [SpentTracker-4.0.0-android.apk](https://github.com/chickendqwd/Spent_Tracker/releases/latest/download/SpentTracker-4.0.0-android.apk)（arm64，20 MB） | 传到手机直接打开安装，按提示允许「安装未知来源应用」 |
 | iOS | [SpentTracker-unsigned.ipa](https://github.com/chickendqwd/Spent_Tracker/releases/latest/download/SpentTracker-unsigned.ipa) | 未签名包，需用 iLoader + SideStore 在手机上签名（见下文） |
 
 所有安装包都挂在 [Releases](https://github.com/chickendqwd/Spent_Tracker/releases)。APK 用开发密钥签名，适合测试；换一台机器重新构建的版本无法覆盖安装。
@@ -163,7 +170,7 @@ flutter analyze   # 静态检查
 flutter test      # 67 个测试：54 个逻辑/仓库单测 + 11 个 UI 交互测试 + 2 个外观持久化测试
 ```
 
-当前状态：`flutter analyze` 无问题；`flutter test` 74/74 通过。
+当前状态：`flutter analyze` 无问题；`flutter test` 98/98 通过。
 
 ## 数据与汇率说明
 
@@ -190,6 +197,8 @@ flutter test      # 67 个测试：54 个逻辑/仓库单测 + 11 个 UI 交互�
 | `v3.3.1` | 趋势默认本周，周视图日期下补单字星期 |
 | `v3.3.2` | 趋势按周/月显示完整区间且折线停在今天、切换基准后星标与符号即时刷新、新增账目默认跟随基准、日元符号改「円」 |
 | `v3.4` | 中英日三语界面、预设分类跟随语言、导出中性标识可跨语言导入、GBK 编码 CSV 导入、搜索覆盖分类名/币种/金额、总览「查看全部」 |
+| `v3.4.1` | 待记提示记完即消隐、预算可选币种（全局默认 + 单条覆盖）、历史账目与导入复用汇率快照 |
+| `v4.0` | 明亮视觉焕新（斜切角卡片、胶囊筛选），设置 → 外观内 10 套三色配色可选，窄屏布局冒烟检查 |
 
 ## 已知限制
 

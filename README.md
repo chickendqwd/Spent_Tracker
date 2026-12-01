@@ -81,6 +81,11 @@ A personal expense tracker for recording spending and income, with time-based an
 - **Budgets can use their own currency**: each budget now stores an amount *and* the currency it was entered in. Settings → Budgets has a global "default budget currency" (follow the base currency, or pin SGD / CNY / MYR / JPY) and the add/edit dialog can override it per budget. The list shows the amount in the budget's own currency, plus "≈ base" when the two differ; comparisons against this month's spending still convert to the base currency. Budgets created by older versions read as SGD, which is how they were stored
 - **Historical entries keep the rate they were logged at**: every entry now stores a `rateToSgd` snapshot, and summaries, the trend chart, the annual report and budget progress all convert with it. Changing a currency's rate therefore no longer rewrites past amounts. Entries from older versions are locked to the rate in effect on the first launch after upgrading — the original rate was never recorded, so that is the only value available. Editing keeps the snapshot unless the amount or currency changes, and exports now carry it, so restoring a backup does not re-price history
 
+### v4.0 — Visual refresh: bright look and 10 selectable color schemes
+- **Bright visual system**: gradient background, cut-corner cards, emoji avatars, pill filters and a re-ordered overview/settings/transaction-list layout; no new bookkeeping features in this release
+- **10 color schemes**: Settings → Appearance lets you pick from 10 three-color palettes; the default stays the black/gray neutral scheme, and the choice persists across launches
+- **Layout smoke checks**: narrow-screen (iPhone SE / 360dp) layout tests cover overview, list, settings, entry sheet and detail sheet; palette contrast is checked against WCAG relative-luminance ratios
+
 ## Tech stack
 
 | Purpose | Choice |
@@ -117,14 +122,16 @@ test/
 ├── rule_and_icon_test.dart         # month-end clamping for recurring rules, category icon validation
 ├── currency_base_test.dart         # base-currency cross rates, symbol fallback, setBase semantics, JPY seeding, per-budget currency
 ├── v3_4_1_test.dart                # rate snapshots (freeze + migration), due-today clearing, budget currency UI
-└── widget_test.dart                # UI flows: entry, edit confirmation, category deletion, monthly summary, search, dark mode, trend ranges, currency page
+├── palette_contrast_test.dart      # WCAG contrast ratios for all 10 color schemes
+├── ui_layout_smoke_test.dart       # narrow-screen overflow smoke: overview, list, settings, entry/detail sheets
+└── widget_test.dart                # UI flows: entry, edit confirmation, category deletion, monthly summary, search, dark mode, trend ranges, currency page, scheme selection
 ```
 
 ## Downloads
 
 | Platform | File | Install |
 |---|---|---|
-| Android | [SpentTracker-3.4.1-android.apk](https://github.com/chickendqwd/Spent_Tracker/releases/latest/download/SpentTracker-3.4.1-android.apk) (arm64, 20 MB) | Transfer to the phone and open it; allow "install unknown apps" when prompted |
+| Android | [SpentTracker-4.0.0-android.apk](https://github.com/chickendqwd/Spent_Tracker/releases/latest/download/SpentTracker-4.0.0-android.apk) (arm64, 20 MB) | Transfer to the phone and open it; allow "install unknown apps" when prompted |
 | iOS | [SpentTracker-unsigned.ipa](https://github.com/chickendqwd/Spent_Tracker/releases/latest/download/SpentTracker-unsigned.ipa) | Unsigned build: sign it on the iPhone with iLoader + SideStore (see below) |
 
 All builds are attached to [Releases](https://github.com/chickendqwd/Spent_Tracker/releases). The APK is signed with the development key, which is fine for testing but means a build produced on another machine cannot be installed over it.
@@ -159,10 +166,10 @@ Note: reinstalling (uninstall then install) clears the local Hive data; an upgra
 
 ```bash
 flutter analyze   # static analysis
-flutter test      # 74 tests: 58 logic/repository tests, 12 UI interaction tests, 2 appearance persistence tests
+flutter test      # 98 tests: 58 logic/repository tests, 12 UI interaction tests, 2 appearance persistence tests, 24 layout/contrast UI tests
 ```
 
-Current status: `flutter analyze` reports no issues; `flutter test` passes 74/74. `flutter build windows --debug` also succeeds, which confirms the native file-picker plugin compiles.
+Current status: `flutter analyze` reports no issues; `flutter test` passes 98/98. `flutter build windows --debug` also succeeds, which confirms the native file-picker plugin compiles.
 
 ## Money and exchange rates
 
@@ -190,6 +197,7 @@ Current status: `flutter analyze` reports no issues; `flutter test` passes 74/74
 | `v3.3.2` | Trend charts cover the full week/month with the line stopping at today, base currency switch now refreshes star and symbols live, new entries inherit the base currency, JPY symbol changed to 円 |
 | `v3.4` | Chinese/English/Japanese UI with preset categories following the language, neutral export identifiers that survive cross-language import, GBK CSV import, wider search matching, View all from the overview |
 | `v3.4.1` | "Due today" reminders clear once the entry is logged, budgets can use their own currency (with a global default), historical entries and imports store and reuse an exchange-rate snapshot |
+| `v4.0` | Bright visual refresh with cut-corner cards and pill filters, 10 selectable three-color palettes in Settings → Appearance, narrow-screen layout smoke checks |
 
 ## Known limitations
 
