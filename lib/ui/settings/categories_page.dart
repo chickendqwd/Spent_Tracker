@@ -171,12 +171,10 @@ class _CategoriesPageState extends ConsumerState<CategoriesPage> {
           ),
         ],
       ),
-      floatingActionButton: FloatingActionButton.extended(
+      floatingActionButton: FloatingActionButton(
         onPressed: _addCategory,
-        icon: const Icon(Icons.add),
-        label: Text(
-          _tab == 0 ? l10n.categoriesAddExpense : l10n.categoriesAddIncome,
-        ),
+        tooltip: _tab == 0 ? l10n.categoriesAddExpense : l10n.categoriesAddIncome,
+        child: const Icon(Icons.add),
       ),
     );
   }

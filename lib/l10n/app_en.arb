@@ -114,8 +114,6 @@
 
   "settingsTitle": "Settings",
   "settingsGroupGeneral": "General",
-  "settingsAppearance": "Appearance",
-  "settingsAppearanceSubtitle": "System / Light / Dark",
   "settingsLanguage": "Language",
   "settingsLanguageSubtitle": "System / 中文 / English / 日本語",
   "settingsGroupBookkeeping": "Bookkeeping",
@@ -135,15 +133,6 @@
   "settingsExportSubtitle": "Export CSV / JSON backup",
   "settingsImport": "Import data",
   "settingsImportSubtitle": "Restore from CSV / JSON (append, duplicates skipped)",
-
-  "appearanceTitle": "Appearance",
-  "appearanceThemeSystem": "Follow system",
-  "appearanceThemeSystemSub": "Match the light/dark setting of your device",
-  "appearanceThemeLight": "Light",
-  "appearanceThemeLightSub": "Always use the light theme",
-  "appearanceThemeDark": "Dark",
-  "appearanceThemeDarkSub": "Always use the dark theme",
-  "appearanceNote": "In dark mode, chart and amount colours adapt to the background brightness.",
 
   "languageTitle": "Language",
   "languageFollowSystem": "Follow system",
@@ -295,7 +284,7 @@
   "settingsPalette": "Colour scheme",
   "settingsPaletteSubtitle": "10 three-colour schemes, monochrome by default",
   "paletteTitle": "Colour scheme",
-  "paletteNote": "Applies immediately and carries into dark mode. Charts, buttons and selected states follow the accent colour.",
+  "paletteNote": "Applies immediately. Charts, buttons and selected states follow the accent colour.",
   "paletteDefault": "Default",
   "paletteGray": "Monochrome",
   "paletteDeepForest": "Deep forest moss",

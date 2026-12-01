@@ -41,6 +41,7 @@ class OverviewPage extends ConsumerWidget {
     final categoryByKey = {for (final c in categories) c.key as int: c};
     final totalBudget = ref.watch(totalBudgetProvider);
     final thisMonthExpense = ref.watch(thisMonthExpenseProvider);
+    final categoryBudgets = ref.watch(categoryBudgetProvider);
     final dueRules = ref.watch(todayDueRulesProvider);
     final currencies = ref.watch(currencyProvider);
     final baseSymbol = ref.watch(baseCurrencyProvider).symbol;
@@ -85,6 +86,13 @@ class OverviewPage extends ConsumerWidget {
                   totalBudget.currencyCode,
                 ),
                 used: thisMonthExpense,
+                symbol: baseSymbol,
+              ),
+            ],
+            if (categoryBudgets.isNotEmpty) ...[
+              const SizedBox(height: 14),
+              _CategoryBudgetCard(
+                categoryByKey: categoryByKey,
                 symbol: baseSymbol,
               ),
             ],
@@ -368,6 +376,97 @@ class _BudgetCard extends StatelessWidget {
                 ),
               ],
             ),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+/// 分类预算进度：每条分类一行进度条，金额统一换算到基准币种。
+class _CategoryBudgetCard extends ConsumerWidget {
+  const _CategoryBudgetCard({
+    required this.categoryByKey,
+    required this.symbol,
+  });
+
+  final Map<int, Category> categoryByKey;
+  final String symbol;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final palette = context.palette;
+    final currencies = ref.watch(currencyProvider);
+    final cats = ref.watch(categoryBudgetProvider);
+    final expenseByCategory = ref.watch(thisMonthExpenseByCategoryProvider);
+
+    return SlantCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          CardHeader(title: l10n.budgetsTitle),
+          const SizedBox(height: 10),
+          for (final entry in cats.entries) ...[
+            Builder(builder: (_) {
+              final budget = entry.value;
+              final used = expenseByCategory[entry.key] ?? 0;
+              final budgetAmount = budgetCentsInBase(
+                currencies,
+                budget.amount,
+                budget.currencyCode,
+              );
+              final over = used > budgetAmount;
+              final progress = budgetAmount <= 0
+                  ? 0.0
+                  : (used / budgetAmount).clamp(0.0, 1.0);
+              final color = over ? palette.expense : palette.primary;
+              final name =
+                  categoryDisplayName(l10n, categoryByKey[entry.key]);
+              return Padding(
+                padding: const EdgeInsets.only(bottom: 12),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        Expanded(
+                          child: Text(
+                            name,
+                            style: TextStyle(
+                              fontSize: 12.5,
+                              fontWeight: FontWeight.w600,
+                              color: palette.ink,
+                            ),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
+                        Text(
+                          '${MoneyUtil.format(used, symbol: symbol)} / '
+                          '${MoneyUtil.format(budgetAmount, symbol: symbol)}',
+                          style: TextStyle(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w700,
+                            color: color,
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 6),
+                    ClipRRect(
+                      borderRadius: BorderRadius.circular(4),
+                      child: LinearProgressIndicator(
+                        value: progress,
+                        minHeight: 6,
+                        color: color,
+                        backgroundColor: palette.divider,
+                      ),
+                    ),
+                  ],
+                ),
+              );
+            }),
           ],
         ],
       ),

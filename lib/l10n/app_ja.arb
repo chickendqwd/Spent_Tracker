@@ -114,8 +114,6 @@
 
   "settingsTitle": "設定",
   "settingsGroupGeneral": "一般",
-  "settingsAppearance": "外観",
-  "settingsAppearanceSubtitle": "システム / ライト / ダーク",
   "settingsLanguage": "言語",
   "settingsLanguageSubtitle": "システム / 中文 / English / 日本語",
   "settingsGroupBookkeeping": "記録管理",
@@ -135,15 +133,6 @@
   "settingsExportSubtitle": "CSV / JSON バックアップを出力",
   "settingsImport": "データ取込",
   "settingsImportSubtitle": "CSV / JSON バックアップから復元（追記・重複は自動スキップ）",
-
-  "appearanceTitle": "外観",
-  "appearanceThemeSystem": "システムに従う",
-  "appearanceThemeSystemSub": "端末のライト/ダーク設定に合わせて切り替わる",
-  "appearanceThemeLight": "ライト",
-  "appearanceThemeLightSub": "常にライトテーマを使う",
-  "appearanceThemeDark": "ダーク",
-  "appearanceThemeDarkSub": "常にダークテーマを使う",
-  "appearanceNote": "ダークモードではグラフや金額の色が背景の明るさに合わせて調整されます。",
 
   "languageTitle": "言語",
   "languageFollowSystem": "システムに従う",
@@ -295,7 +284,7 @@
   "settingsPalette": "カラーテーマ",
   "settingsPaletteSubtitle": "3色の配色10種（既定はモノクロ）",
   "paletteTitle": "カラーテーマ",
-  "paletteNote": "選択はすぐに反映され、ダークモードにも引き継がれます。グラフ・ボタン・選択状態はアクセント色に連動します。",
+  "paletteNote": "選択はすぐに反映されます。グラフ・ボタン・選択状態はアクセント色に連動します。",
   "paletteDefault": "既定",
   "paletteGray": "モノクロ",
   "paletteDeepForest": "深い苔",

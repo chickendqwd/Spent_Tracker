@@ -84,8 +84,13 @@
 
 ### v4.0 — 视觉焕新：明亮风格 + 10 套可选配色
 - **明亮视觉系统**：渐变底、斜切角卡片、Emoji 头像、胶囊筛选，总览/设置/明细布局重新分区；本版不含新记账功能
-- **10 套配色**：设置 → 外观里可在 10 套三色配色间切换，默认仍是黑白灰中性方案，选择持久化保存
+- **10 套配色**：设置 → 配色里可在 10 套三色配色间切换，默认仍是黑白灰中性方案，选择持久化保存
 - **布局冒烟检查**：窄屏（iPhone SE / 360dp）布局测试覆盖总览、明细、设置、录入面板与详情面板；配色对比度按 WCAG 相对亮度比校验
+
+### v4.0.1 — 预算联动、仅保留配色、新增按钮改为加号
+- **总预算 / 分类预算联动**：未设总预算时，首条分类预算自动补出同额派生总预算；后续分类预算累加进派生总额。已有手动总预算时，分类只作子项、总额不动。分类被编辑或删除后，派生总预算跟着回算（手动总预算不参与），分类清空时派生总额一并删除。总览同时展示总预算进度与各分类预算进度
+- **移除深浅模式**：不再提供深色 / 浅色 / 跟随系统切换，设置 → 配色里只保留 10 套配色方案
+- **新增按钮**：预算、分类、周期记账页的加长型新增按钮改为纯圆形「+」按钮，文案移入提示气泡，解决窄屏文字溢出
 
 ## 技术栈
 
@@ -112,7 +117,7 @@ lib/
     ├── overview/               # 总览（时间切换/预算/趋势/分类分析/最近记录）
     ├── transactions/           # 交易明细（搜索/筛选/时间切换）
     ├── analysis/               # 年度报告
-    ├── settings/               # 设置（分类/预算/周期记账/货币与汇率/导出/导入/外观）
+    ├── settings/               # 设置（分类/预算/周期记账/货币与汇率/导出/导入/配色）
     └── widgets/                # 共用组件（录入面板、账目条目、详情、时间选择器）
 test/
 ├── category_repository_test.dart   # v1 仓库规则（真实异步）
@@ -123,16 +128,17 @@ test/
 ├── rule_and_icon_test.dart         # 周期规则月末夹取、分类图标校验
 ├── currency_base_test.dart         # 基准币种交叉换算、符号回退、setBase 语义、JPY 种子、预算币种
 ├── v3_4_1_test.dart                # 汇率快照（冻结 + 迁移）、今日待记消隐、预算币种界面
+├── v4_0_1_budget_link_test.dart    # 总/分类预算自动联动、派生总额回算、手动总额保留
 ├── palette_contrast_test.dart     # 10 套配色的 WCAG 对比度校验
 ├── ui_layout_smoke_test.dart       # 窄屏溢出冒烟：总览 / 明细 / 设置 / 录入与详情面板
-└── widget_test.dart                # UI 交互流（录入闭环、编辑确认、删除分类、月度总结、搜索、深色模式、趋势区间、货币页、配色切换）
+└── widget_test.dart                # UI 交互流（录入闭环、编辑确认、删除分类、月度总结、搜索、趋势区间、货币页、配色切换）
 ```
 
 ## 下载
 
 | 平台 | 文件 | 安装方式 |
 |---|---|---|
-| 安卓 | [SpentTracker-4.0.0-android.apk](https://github.com/chickendqwd/Spent_Tracker/releases/latest/download/SpentTracker-4.0.0-android.apk)（arm64，20 MB） | 传到手机直接打开安装，按提示允许「安装未知来源应用」 |
+| 安卓 | [SpentTracker-4.0.1-android.apk](https://github.com/chickendqwd/Spent_Tracker/releases/latest/download/SpentTracker-4.0.1-android.apk)（arm64，约 20 MB） | 传到手机直接打开安装，按提示允许「安装未知来源应用」 |
 | iOS | [SpentTracker-unsigned.ipa](https://github.com/chickendqwd/Spent_Tracker/releases/latest/download/SpentTracker-unsigned.ipa) | 未签名包，需用 iLoader + SideStore 在手机上签名（见下文） |
 
 所有安装包都挂在 [Releases](https://github.com/chickendqwd/Spent_Tracker/releases)。APK 用开发密钥签名，适合测试；换一台机器重新构建的版本无法覆盖安装。
@@ -167,7 +173,7 @@ dart run build_runner build --delete-conflicting-outputs
 
 ```bash
 flutter analyze   # 静态检查
-flutter test      # 67 个测试：54 个逻辑/仓库单测 + 11 个 UI 交互测试 + 2 个外观持久化测试
+flutter test      # 逻辑/仓库单测 + UI 交互测试 + 预算联动测试（共 92 个）
 ```
 
 当前状态：`flutter analyze` 无问题；`flutter test` 98/98 通过。
@@ -198,7 +204,8 @@ flutter test      # 67 个测试：54 个逻辑/仓库单测 + 11 个 UI 交互�
 | `v3.3.2` | 趋势按周/月显示完整区间且折线停在今天、切换基准后星标与符号即时刷新、新增账目默认跟随基准、日元符号改「円」 |
 | `v3.4` | 中英日三语界面、预设分类跟随语言、导出中性标识可跨语言导入、GBK 编码 CSV 导入、搜索覆盖分类名/币种/金额、总览「查看全部」 |
 | `v3.4.1` | 待记提示记完即消隐、预算可选币种（全局默认 + 单条覆盖）、历史账目与导入复用汇率快照 |
-| `v4.0` | 明亮视觉焕新（斜切角卡片、胶囊筛选），设置 → 外观内 10 套三色配色可选，窄屏布局冒烟检查 |
+| `v4.0` | 明亮视觉焕新（斜切角卡片、胶囊筛选），设置 → 配色内 10 套三色配色可选，窄屏布局冒烟检查 |
+| `v4.0.1` | 总预算/分类预算自动联动并回算派生总额，总览展示各分类预算进度；移除深浅模式（仅保留配色）；新增按钮改为纯圆形加号 |
 
 ## 已知限制
 

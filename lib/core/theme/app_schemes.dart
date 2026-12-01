@@ -28,7 +28,7 @@ class AppPaletteScheme {
   /// 最浅色（页面底）
   final Color surface;
 
-  /// 黑白灰方案直接复用 AppPalette.light / dark 常量
+  /// 黑白灰方案直接复用 AppPalette.light 常量
   final bool monochrome;
 
   /// 主卡实际底色：过亮的 hero 压暗到可以承载白字
@@ -185,41 +185,5 @@ AppPalette buildLightPalette(AppPaletteScheme scheme) {
     ink: _tone(hero, lightness: 0.14, saturation: 0.28),
     divider: Color.lerp(surface, hero, 0.10)!,
     chartPalette: _chart(hero, accent, Color.lerp(surface, Colors.white, 0.85)!),
-  );
-}
-
-/// 暗色色板：hero 做底，强调色提亮做主色，底色做暖白文字。
-AppPalette buildDarkPalette(AppPaletteScheme scheme) {
-  if (scheme.monochrome) return AppPalette.dark;
-  final hero = scheme.heroCard;
-  final accent = scheme.accent;
-
-  return AppPalette(
-    expense: _tone(
-      Color.lerp(_expenseAnchor, Colors.white, 0.55)!,
-      lightness: 0.68,
-      saturation: 0.34,
-    ),
-    income: _tone(
-      Color.lerp(_incomeAnchor, Colors.white, 0.45)!,
-      lightness: 0.70,
-      saturation: 0.30,
-    ),
-    muted: _tone(hero, lightness: 0.62, saturation: 0.10),
-    onChartLabel: Colors.white,
-    accent: _tone(accent, lightness: 0.62),
-    primary: _tone(accent, lightness: 0.68),
-    primaryDeep: _tone(accent, lightness: 0.80),
-    card: _tone(hero, lightness: 0.15, saturation: 0.20),
-    cardTint: _tone(hero, lightness: 0.21, saturation: 0.16),
-    bgTop: _tone(hero, lightness: 0.10, saturation: 0.18),
-    bgBottom: _tone(hero, lightness: 0.055, saturation: 0.14),
-    ink: Color.lerp(scheme.surface, Colors.white, 0.86)!,
-    divider: _tone(hero, lightness: 0.28, saturation: 0.14),
-    chartPalette: _chart(
-      _tone(hero, lightness: 0.30, saturation: 0.20),
-      _tone(accent, lightness: 0.70),
-      _tone(hero, lightness: 0.15, saturation: 0.20),
-    ),
   );
 }

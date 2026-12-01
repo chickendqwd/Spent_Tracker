@@ -56,10 +56,10 @@ class RecurringRulesPage extends ConsumerWidget {
               ),
         ],
       ),
-      floatingActionButton: FloatingActionButton.extended(
+      floatingActionButton: FloatingActionButton(
         onPressed: () => _add(context, ref),
-        icon: const Icon(Icons.add),
-        label: Text(l10n.recurringAdd),
+        tooltip: l10n.recurringAdd,
+        child: const Icon(Icons.add),
       ),
     );
   }

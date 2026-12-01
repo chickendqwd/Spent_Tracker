@@ -79,10 +79,10 @@ class BudgetSettingsPage extends ConsumerWidget {
               ),
         ],
       ),
-      floatingActionButton: FloatingActionButton.extended(
+      floatingActionButton: FloatingActionButton(
         onPressed: () => _add(context, ref),
-        icon: const Icon(Icons.add),
-        label: Text(l10n.budgetsAdd),
+        tooltip: l10n.budgetsAdd,
+        child: const Icon(Icons.add),
       ),
     );
   }

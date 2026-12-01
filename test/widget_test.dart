@@ -294,36 +294,6 @@ void main() {
     expect(find.text('交通'), findsWidgets);
   });
 
-  testWidgets('外观：切换深色后主题与配色生效并持久化', (tester) async {
-    await pumpApp(tester);
-
-    // 设置 → 外观
-    await tester.tap(find.text('设置'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('外观'));
-    await tester.pumpAndSettle();
-
-    // 切换到深色（点击会触发 Hive 写入，须在真实 zone 中执行，否则 FakeAsync 下挂起）
-    await tester.runAsync(() async {
-      await tester.tap(find.text('深色'));
-      await Future<void>.delayed(const Duration(milliseconds: 150));
-    });
-    await tester.pumpAndSettle();
-
-    // 1) 主题亮度变为 dark
-    final ctx = tester.element(find.byType(Scaffold).last);
-    expect(Theme.of(ctx).brightness, Brightness.dark);
-
-    // 2) 语义色取自深色 palette（收入色与浅色不同，可区分旧实现）
-    final palette = Theme.of(ctx).extension<AppPalette>();
-    expect(palette, isNotNull);
-    expect(palette!.income, AppPalette.dark.income);
-    expect(AppPalette.dark.income, isNot(AppPalette.light.income));
-
-    // 3) 选择出现在 UI（打勾）
-    expect(find.byIcon(Icons.check_circle), findsOneWidget);
-  });
-
   testWidgets('趋势卡：默认本周 + 单字星期标签，区间可切换', (tester) async {
     await pumpApp(tester);
 
@@ -403,20 +373,6 @@ void main() {
     );
     // 日元为基准 → 不可设为基准，只剩 SGD / CNY / MYR 三个可操作菜单
     expect(find.byType(PopupMenuButton<String>), findsNWidgets(3));
-  });
-
-  // 持久化属于真实 I/O，单独用真实异步验证（FakeAsync 下 Hive 写入不推进）
-  test('外观：选择的模式写入 Hive 并在新实例中恢复', () async {
-    final container = ProviderContainer();
-    addTearDown(container.dispose);
-
-    await container.read(themeModeProvider.notifier).set(ThemeMode.dark);
-    expect(Db.settings.get(ThemeModeNotifier.storageKey), 'dark');
-
-    // 重新读取：模拟重启后从 Hive 恢复
-    final restarted = ProviderContainer();
-    addTearDown(restarted.dispose);
-    expect(restarted.read(themeModeProvider), ThemeMode.dark);
   });
 
   testWidgets('配色方案：默认黑白灰、10 套可选、切换后主色跟随强调色', (tester) async {

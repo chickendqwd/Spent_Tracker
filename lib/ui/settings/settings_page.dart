@@ -4,7 +4,6 @@ import '../../core/theme/app_theme.dart';
 import '../../l10n/l10n.dart';
 import '../analysis/annual_page.dart';
 import '../widgets/surfaces.dart';
-import 'appearance_page.dart';
 import 'budget_settings_page.dart';
 import 'categories_page.dart';
 import 'currency_page.dart';
@@ -37,14 +36,6 @@ class SettingsPage extends StatelessWidget {
                   subtitle: l10n.settingsPaletteSubtitle,
                   onTap: () => Navigator.of(context).push(
                     MaterialPageRoute(builder: (_) => const PalettePage()),
-                  ),
-                ),
-                _Entry(
-                  icon: Icons.palette_outlined,
-                  title: l10n.settingsAppearance,
-                  subtitle: l10n.settingsAppearanceSubtitle,
-                  onTap: () => Navigator.of(context).push(
-                    MaterialPageRoute(builder: (_) => const AppearancePage()),
                   ),
                 ),
                 _Entry(

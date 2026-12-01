@@ -24,6 +24,7 @@ class Budget extends HiveObject {
     required this.month,
     required this.amount,
     this.currency,
+    this.autoDerived,
   });
 
   /// 0=总预算，1=分类预算（对应 BudgetType.index，勿调整顺序）。
@@ -47,8 +48,18 @@ class Budget extends HiveObject {
   @HiveField(4)
   String? currency;
 
+  /// 是否由系统根据分类预算自动派生的总预算（v4.0.1）。
+  ///
+  /// `null` / `false` = 用户手动设置的总预算；`true` = 仅有分类预算时
+  /// 系统自动补出、并随分类预算回算的总额。手动总预算不参与联动。
+  @HiveField(5)
+  bool? autoDerived;
+
   /// 预算币种代码，旧数据回退 SGD。
   String get currencyCode => currency ?? 'SGD';
+
+  /// 是否为系统自动派生的总预算（旧数据按手动处理）。
+  bool get isAutoDerived => autoDerived == true;
 
   BudgetType get budgetType => BudgetType.fromIndex(type);
 }

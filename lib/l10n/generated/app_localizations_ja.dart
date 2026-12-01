@@ -331,12 +331,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get settingsGroupGeneral => '一般';
 
   @override
-  String get settingsAppearance => '外観';
-
-  @override
-  String get settingsAppearanceSubtitle => 'システム / ライト / ダーク';
-
-  @override
   String get settingsLanguage => '言語';
 
   @override
@@ -392,30 +386,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get settingsImportSubtitle => 'CSV / JSON バックアップから復元（追記・重複は自動スキップ）';
-
-  @override
-  String get appearanceTitle => '外観';
-
-  @override
-  String get appearanceThemeSystem => 'システムに従う';
-
-  @override
-  String get appearanceThemeSystemSub => '端末のライト/ダーク設定に合わせて切り替わる';
-
-  @override
-  String get appearanceThemeLight => 'ライト';
-
-  @override
-  String get appearanceThemeLightSub => '常にライトテーマを使う';
-
-  @override
-  String get appearanceThemeDark => 'ダーク';
-
-  @override
-  String get appearanceThemeDarkSub => '常にダークテーマを使う';
-
-  @override
-  String get appearanceNote => 'ダークモードではグラフや金額の色が背景の明るさに合わせて調整されます。';
 
   @override
   String get languageTitle => '言語';
@@ -929,8 +899,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get paletteTitle => 'カラーテーマ';
 
   @override
-  String get paletteNote =>
-      '選択はすぐに反映され、ダークモードにも引き継がれます。グラフ・ボタン・選択状態はアクセント色に連動します。';
+  String get paletteNote => '選択はすぐに反映されます。グラフ・ボタン・選択状態はアクセント色に連動します。';
 
   @override
   String get paletteDefault => '既定';

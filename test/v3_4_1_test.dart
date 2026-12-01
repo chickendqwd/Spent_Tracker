@@ -221,10 +221,11 @@ void main() {
     // 预置的 CNY 预算：主值按预算币种显示，附「≈ 基准值」
     expect(find.text('¥ 1,000.00'), findsOneWidget);
     expect(find.text('≈ S\$ 186.00'), findsOneWidget);
-    expect(find.text('新增预算'), findsOneWidget);
+    // 新增入口为圆形加号按钮（文案在 tooltip 中）
+    expect(find.byIcon(Icons.add), findsOneWidget);
 
     // 新增对话框：币种可选，默认跟随全局设置（人民币）
-    await tester.tap(find.text('新增预算'));
+    await tester.tap(find.byIcon(Icons.add));
     await settle(tester);
     expect(find.text('预算币种'), findsOneWidget);
     expect(find.text('¥ 人民币'), findsWidgets);

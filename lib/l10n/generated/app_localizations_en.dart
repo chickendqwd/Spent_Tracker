@@ -334,12 +334,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsGroupGeneral => 'General';
 
   @override
-  String get settingsAppearance => 'Appearance';
-
-  @override
-  String get settingsAppearanceSubtitle => 'System / Light / Dark';
-
-  @override
   String get settingsLanguage => 'Language';
 
   @override
@@ -399,32 +393,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settingsImportSubtitle =>
       'Restore from CSV / JSON (append, duplicates skipped)';
-
-  @override
-  String get appearanceTitle => 'Appearance';
-
-  @override
-  String get appearanceThemeSystem => 'Follow system';
-
-  @override
-  String get appearanceThemeSystemSub =>
-      'Match the light/dark setting of your device';
-
-  @override
-  String get appearanceThemeLight => 'Light';
-
-  @override
-  String get appearanceThemeLightSub => 'Always use the light theme';
-
-  @override
-  String get appearanceThemeDark => 'Dark';
-
-  @override
-  String get appearanceThemeDarkSub => 'Always use the dark theme';
-
-  @override
-  String get appearanceNote =>
-      'In dark mode, chart and amount colours adapt to the background brightness.';
 
   @override
   String get languageTitle => 'Language';
@@ -948,7 +916,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get paletteNote =>
-      'Applies immediately and carries into dark mode. Charts, buttons and selected states follow the accent colour.';
+      'Applies immediately. Charts, buttons and selected states follow the accent colour.';
 
   @override
   String get paletteDefault => 'Default';

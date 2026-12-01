@@ -16,10 +16,9 @@ double _contrast(Color a, Color b) {
 }
 
 void main() {
-  group('10 套配色方案的可读性下限', () {
+  group('10 套配色方案的可读性下限（亮色）', () {
     for (final scheme in AppPaletteSchemes.all) {
       final light = buildLightPalette(scheme);
-      final dark = buildDarkPalette(scheme);
 
       test('${scheme.id} 亮色：正文/次要文字/语义色/主卡白字', () {
         expect(_contrast(light.ink, light.card), greaterThan(7));
@@ -31,33 +30,20 @@ void main() {
         expect(_contrast(light.expense, light.card), greaterThan(3));
         expect(_contrast(light.income, light.card), greaterThan(3));
       });
-
-      test('${scheme.id} 暗色：正文/次要文字/语义色', () {
-        expect(_contrast(dark.ink, dark.card), greaterThan(7));
-        expect(_contrast(dark.muted, dark.card), greaterThan(4));
-        expect(_contrast(dark.expense, dark.card), greaterThan(3));
-        expect(_contrast(dark.income, dark.card), greaterThan(3));
-      });
     }
 
     test('强调色上的文字始终可读（chip / FAB）', () {
       for (final scheme in AppPaletteSchemes.all) {
-        for (final palette in [
-          buildLightPalette(scheme),
-          buildDarkPalette(scheme),
-        ]) {
-          final on = AppTheme.bestOnColor(palette.primary);
-          expect(_contrast(on, palette.primary), greaterThan(3));
-        }
+        final palette = buildLightPalette(scheme);
+        final on = AppTheme.bestOnColor(palette.primary);
+        expect(_contrast(on, palette.primary), greaterThan(3));
       }
     });
 
-    test('默认方案与 AppPalette 常量保持一致', () {
+    test('默认方案与 AppPalette 亮色常量保持一致', () {
       final light = buildLightPalette(AppPaletteSchemes.gray);
-      final dark = buildDarkPalette(AppPaletteSchemes.gray);
       expect(light.primary, AppPalette.light.primary);
-      expect(dark.primary, AppPalette.dark.primary);
-      expect(dark.income, AppPalette.dark.income);
+      expect(light.income, AppPalette.light.income);
     });
   });
 }

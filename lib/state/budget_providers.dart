@@ -23,11 +23,110 @@ class BudgetNotifier extends Notifier<List<Budget>> {
     return const BudgetRepository().getAll();
   }
 
-  Future<int> add(Budget budget) => const BudgetRepository().add(budget);
+  Future<int> add(Budget budget) async {
+    final key = await const BudgetRepository().add(budget);
+    if (budget.budgetType == BudgetType.category) {
+      await _syncTotalOnAddCategory(budget);
+    }
+    return key;
+  }
 
-  Future<void> update(Budget budget) => const BudgetRepository().update(budget);
+  Future<void> update(Budget budget) async {
+    await const BudgetRepository().update(budget);
+    if (budget.budgetType == BudgetType.category) {
+      await _recomputeAutoTotal(budget.month);
+    }
+  }
 
-  Future<void> remove(int key) => const BudgetRepository().delete(key);
+  Future<void> remove(int key) async {
+    final repo = const BudgetRepository();
+    final budget = repo.getAll().firstWhere((b) => b.key == key);
+    await repo.delete(key);
+    if (budget.budgetType == BudgetType.category) {
+      await _recomputeAutoTotal(budget.month);
+    }
+  }
+
+  /// 新增分类预算时联动总预算（v4.0.1）：
+  /// - 该月无总预算：自动补一条同额、同币种的派生总预算；
+  /// - 已有派生总预算：把这条分类金额累加进去；
+  /// - 已有手动总预算：总预算不动，分类作为子项。
+  Future<void> _syncTotalOnAddCategory(Budget cat) async {
+    final repo = const BudgetRepository();
+    final monthBudgets =
+        repo.getAll().where((b) => b.month == cat.month).toList();
+    final total = _totalOf(monthBudgets);
+    if (total == null) {
+      await repo.add(Budget(
+        type: BudgetType.total.index,
+        month: cat.month,
+        amount: cat.amount,
+        currency: cat.currency,
+        autoDerived: true,
+      ));
+      return;
+    }
+    if (!total.isAutoDerived) return;
+
+    final currencies = ref.read(currencyProvider);
+    final catBase =
+        toBaseCents(currencies, cat.amount, cat.currencyCode);
+    final totalBase =
+        toBaseCents(currencies, total.amount, total.currencyCode);
+    total.amount =
+        _baseCentsTo(currencies, totalBase + catBase, total.currencyCode);
+    await repo.update(total);
+  }
+
+  /// 分类预算被编辑或删除后，回算派生总预算（手动总预算不参与）。
+  /// 分类清空时把派生总预算一并删除。
+  Future<void> _recomputeAutoTotal(String month) async {
+    final repo = const BudgetRepository();
+    final monthBudgets =
+        repo.getAll().where((b) => b.month == month).toList();
+    final total = _totalOf(monthBudgets);
+    if (total == null || !total.isAutoDerived) return;
+
+    final cats = monthBudgets
+        .where((b) => b.type == BudgetType.category.index)
+        .toList();
+    if (cats.isEmpty) {
+      await repo.delete(total.key as int);
+      return;
+    }
+
+    final currencies = ref.read(currencyProvider);
+    var baseCents = 0;
+    for (final c in cats) {
+      baseCents += toBaseCents(currencies, c.amount, c.currencyCode);
+    }
+    total.amount =
+        _baseCentsTo(currencies, baseCents, total.currencyCode);
+    total.currency ??= cats.first.currency;
+    await repo.update(total);
+  }
+
+  Budget? _totalOf(List<Budget> budgets) {
+    for (final b in budgets) {
+      if (b.type == BudgetType.total.index) return b;
+    }
+    return null;
+  }
+}
+
+/// 基准币种分反算为 [targetCode] 币种的金额（分），四舍五入；目标即基准时原样返回。
+int _baseCentsTo(
+  List<Currency> currencies,
+  int baseCents,
+  String targetCode,
+) {
+  if (targetCode.isEmpty || targetCode == baseCodeOf(currencies)) {
+    return baseCents;
+  }
+  final rate = rateOf(currencies, targetCode);
+  final baseRate = baseRateOf(currencies);
+  if (rate <= 0 || baseRate <= 0) return baseCents;
+  return (baseCents * baseRate / rate).round();
 }
 
 final budgetProvider = NotifierProvider<BudgetNotifier, List<Budget>>(

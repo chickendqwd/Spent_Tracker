@@ -706,18 +706,6 @@ abstract class AppLocalizations {
   /// **'通用'**
   String get settingsGroupGeneral;
 
-  /// No description provided for @settingsAppearance.
-  ///
-  /// In zh, this message translates to:
-  /// **'外观'**
-  String get settingsAppearance;
-
-  /// No description provided for @settingsAppearanceSubtitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'跟随系统 / 浅色 / 深色'**
-  String get settingsAppearanceSubtitle;
-
   /// No description provided for @settingsLanguage.
   ///
   /// In zh, this message translates to:
@@ -831,54 +819,6 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'从 CSV / JSON 备份恢复（追加，自动跳过重复）'**
   String get settingsImportSubtitle;
-
-  /// No description provided for @appearanceTitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'外观'**
-  String get appearanceTitle;
-
-  /// No description provided for @appearanceThemeSystem.
-  ///
-  /// In zh, this message translates to:
-  /// **'跟随系统'**
-  String get appearanceThemeSystem;
-
-  /// No description provided for @appearanceThemeSystemSub.
-  ///
-  /// In zh, this message translates to:
-  /// **'随手机/电脑的深浅色设置自动切换'**
-  String get appearanceThemeSystemSub;
-
-  /// No description provided for @appearanceThemeLight.
-  ///
-  /// In zh, this message translates to:
-  /// **'浅色'**
-  String get appearanceThemeLight;
-
-  /// No description provided for @appearanceThemeLightSub.
-  ///
-  /// In zh, this message translates to:
-  /// **'始终使用浅色主题'**
-  String get appearanceThemeLightSub;
-
-  /// No description provided for @appearanceThemeDark.
-  ///
-  /// In zh, this message translates to:
-  /// **'深色'**
-  String get appearanceThemeDark;
-
-  /// No description provided for @appearanceThemeDarkSub.
-  ///
-  /// In zh, this message translates to:
-  /// **'始终使用深色主题'**
-  String get appearanceThemeDarkSub;
-
-  /// No description provided for @appearanceNote.
-  ///
-  /// In zh, this message translates to:
-  /// **'深色模式下的图表、金额颜色会自动适配背景亮度。'**
-  String get appearanceNote;
 
   /// No description provided for @languageTitle.
   ///
@@ -1735,7 +1675,7 @@ abstract class AppLocalizations {
   /// No description provided for @paletteNote.
   ///
   /// In zh, this message translates to:
-  /// **'切换后立即生效，并同步到深色模式；图表、按钮与选中态会跟随主色。'**
+  /// **'切换后立即生效；图表、按钮与选中态会跟随主色。'**
   String get paletteNote;
 
   /// No description provided for @paletteDefault.

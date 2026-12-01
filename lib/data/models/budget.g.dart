@@ -23,13 +23,14 @@ class BudgetAdapter extends TypeAdapter<Budget> {
       amount: fields[3] as int,
     );
     b.currency = fields[4] as String?;
+    b.autoDerived = fields[5] as bool?;
     return b;
   }
 
   @override
   void write(BinaryWriter writer, Budget obj) {
     writer
-      ..writeByte(5)
+      ..writeByte(6)
       ..writeByte(0)
       ..write(obj.type)
       ..writeByte(1)
@@ -39,7 +40,9 @@ class BudgetAdapter extends TypeAdapter<Budget> {
       ..writeByte(3)
       ..write(obj.amount)
       ..writeByte(4)
-      ..write(obj.currency);
+      ..write(obj.currency)
+      ..writeByte(5)
+      ..write(obj.autoDerived);
   }
 
   @override

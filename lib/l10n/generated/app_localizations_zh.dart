@@ -331,12 +331,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get settingsGroupGeneral => '通用';
 
   @override
-  String get settingsAppearance => '外观';
-
-  @override
-  String get settingsAppearanceSubtitle => '跟随系统 / 浅色 / 深色';
-
-  @override
   String get settingsLanguage => '语言';
 
   @override
@@ -392,30 +386,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get settingsImportSubtitle => '从 CSV / JSON 备份恢复（追加，自动跳过重复）';
-
-  @override
-  String get appearanceTitle => '外观';
-
-  @override
-  String get appearanceThemeSystem => '跟随系统';
-
-  @override
-  String get appearanceThemeSystemSub => '随手机/电脑的深浅色设置自动切换';
-
-  @override
-  String get appearanceThemeLight => '浅色';
-
-  @override
-  String get appearanceThemeLightSub => '始终使用浅色主题';
-
-  @override
-  String get appearanceThemeDark => '深色';
-
-  @override
-  String get appearanceThemeDarkSub => '始终使用深色主题';
-
-  @override
-  String get appearanceNote => '深色模式下的图表、金额颜色会自动适配背景亮度。';
 
   @override
   String get languageTitle => '语言';
@@ -926,7 +896,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get paletteTitle => '配色方案';
 
   @override
-  String get paletteNote => '切换后立即生效，并同步到深色模式；图表、按钮与选中态会跟随主色。';
+  String get paletteNote => '切换后立即生效；图表、按钮与选中态会跟随主色。';
 
   @override
   String get paletteDefault => '默认';

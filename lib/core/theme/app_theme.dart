@@ -92,31 +92,6 @@ class AppPalette extends ThemeExtension<AppPalette> {
     ],
   );
 
-  /// 默认方案（黑白灰）的暗色色板。
-  static const AppPalette dark = AppPalette(
-    expense: Color(0xFFE8E8E8),
-    income: Color(0xFF9E9E9E),
-    muted: Color(0xFF9A9A9A),
-    onChartLabel: Colors.white,
-    accent: Color(0xFFB4B4B4),
-    primary: Color(0xFFE6E6E6),
-    primaryDeep: Color(0xFFF5F5F5),
-    card: Color(0xFF1C1C1C),
-    cardTint: Color(0xFF262626),
-    bgTop: Color(0xFF141414),
-    bgBottom: Color(0xFF0D0D0D),
-    ink: Color(0xFFF2F2F2),
-    divider: Color(0xFF2E2E2E),
-    chartPalette: [
-      Color(0xFFE6E6E6),
-      Color(0xFFB0B0B0),
-      Color(0xFF808080),
-      Color(0xFF5A5A5A),
-      Color(0xFFCFCFCF),
-      Color(0xFF3E3E3E),
-    ],
-  );
-
   @override
   AppPalette copyWith({
     Color? expense,
@@ -200,24 +175,16 @@ class AppTheme {
 
   static ThemeData light() => lightWith(AppPalette.light);
 
-  static ThemeData dark() => darkWith(AppPalette.dark);
+  /// 按指定色板构建主题（配色方案切换时使用）；本版固定亮色。
+  static ThemeData lightWith(AppPalette palette) => _build(palette);
 
-  /// 按指定色板构建亮色主题（配色方案切换时使用）。
-  static ThemeData lightWith(AppPalette palette) =>
-      _build(Brightness.light, palette);
-
-  /// 按指定色板构建暗色主题。
-  static ThemeData darkWith(AppPalette palette) =>
-      _build(Brightness.dark, palette);
-
-  static ThemeData _build(Brightness brightness, AppPalette palette) {
-    final isLight = brightness == Brightness.light;
+  static ThemeData _build(AppPalette palette) {
     // 强调色亮度不定（金色、鼠尾草绿偏亮），按对比度选白字或深字。
     final onPrimary = bestOnColor(palette.primary);
 
     final scheme = ColorScheme.fromSeed(
       seedColor: palette.primary,
-      brightness: brightness,
+      brightness: Brightness.light,
     ).copyWith(
       primary: palette.primary,
       onPrimary: onPrimary,
@@ -242,7 +209,7 @@ class AppTheme {
 
     final base = ThemeData(
       useMaterial3: true,
-      brightness: brightness,
+      brightness: Brightness.light,
       colorScheme: scheme,
     ).textTheme;
 
@@ -298,7 +265,7 @@ class AppTheme {
 
     return ThemeData(
       useMaterial3: true,
-      brightness: brightness,
+      brightness: Brightness.light,
       colorScheme: scheme,
       textTheme: textTheme,
       scaffoldBackgroundColor: palette.bgTop,
@@ -333,7 +300,7 @@ class AppTheme {
         surfaceTintColor: Colors.transparent,
         elevation: 0,
         height: 64,
-        indicatorColor: palette.primary.withValues(alpha: isLight ? 0.16 : 0.24),
+        indicatorColor: palette.primary.withValues(alpha: 0.16),
         labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
         iconTheme: WidgetStateProperty.resolveWith((states) {
           final selected = states.contains(WidgetState.selected);

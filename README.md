@@ -83,8 +83,13 @@ A personal expense tracker for recording spending and income, with time-based an
 
 ### v4.0 — Visual refresh: bright look and 10 selectable color schemes
 - **Bright visual system**: gradient background, cut-corner cards, emoji avatars, pill filters and a re-ordered overview/settings/transaction-list layout; no new bookkeeping features in this release
-- **10 color schemes**: Settings → Appearance lets you pick from 10 three-color palettes; the default stays the black/gray neutral scheme, and the choice persists across launches
+- **10 color schemes**: Settings → Palette lets you pick from 10 three-color palettes; the default stays the black/gray neutral scheme, and the choice persists across launches
 - **Layout smoke checks**: narrow-screen (iPhone SE / 360dp) layout tests cover overview, list, settings, entry sheet and detail sheet; palette contrast is checked against WCAG relative-luminance ratios
+
+### v4.0.1 — Budget linking, palette-only appearance, cleaner add buttons
+- **Total / category budget linking**: with no total budget set, the first category budget creates a matching derived total; later category budgets add into that derived total. If a manual total already exists, category budgets stay as sub-items and the total is untouched. Editing or deleting a category recomputes the derived total (a manual total is never recomputed), and the derived total is removed once all categories are cleared. The overview shows both the total budget progress and per-category budget progress
+- **Appearance mode removed**: the dark/light/system toggle is gone; only the 10 selectable color schemes remain under Settings → Palette
+- **Add buttons**: the extended add buttons on the budgets, categories and recurring-rules pages are now plain circular "+" buttons with the label moved to the tooltip, fixing text overflow on narrow screens
 
 ## Tech stack
 
@@ -111,7 +116,7 @@ lib/
     ├── overview/               # overview: range switcher, budgets, trend, category breakdown, recent entries
     ├── transactions/           # transaction list with search, filters and range switching
     ├── analysis/               # annual report
-    ├── settings/               # categories, budgets, recurring rules, currencies, export, import, appearance
+    ├── settings/               # categories, budgets, recurring rules, currencies, export, import, palette
     └── widgets/                # shared widgets: entry sheet, transaction tile, detail sheet, range picker
 test/
 ├── category_repository_test.dart   # v1 repository rules (real async)
@@ -122,16 +127,17 @@ test/
 ├── rule_and_icon_test.dart         # month-end clamping for recurring rules, category icon validation
 ├── currency_base_test.dart         # base-currency cross rates, symbol fallback, setBase semantics, JPY seeding, per-budget currency
 ├── v3_4_1_test.dart                # rate snapshots (freeze + migration), due-today clearing, budget currency UI
+├── v4_0_1_budget_link_test.dart    # total/category budget auto-linking, derived total recompute, manual total preserved
 ├── palette_contrast_test.dart      # WCAG contrast ratios for all 10 color schemes
 ├── ui_layout_smoke_test.dart       # narrow-screen overflow smoke: overview, list, settings, entry/detail sheets
-└── widget_test.dart                # UI flows: entry, edit confirmation, category deletion, monthly summary, search, dark mode, trend ranges, currency page, scheme selection
+└── widget_test.dart                # UI flows: entry, edit confirmation, category deletion, monthly summary, search, trend ranges, currency page, scheme selection
 ```
 
 ## Downloads
 
 | Platform | File | Install |
 |---|---|---|
-| Android | [SpentTracker-4.0.0-android.apk](https://github.com/chickendqwd/Spent_Tracker/releases/latest/download/SpentTracker-4.0.0-android.apk) (arm64, 20 MB) | Transfer to the phone and open it; allow "install unknown apps" when prompted |
+| Android | [SpentTracker-4.0.1-android.apk](https://github.com/chickendqwd/Spent_Tracker/releases/latest/download/SpentTracker-4.0.1-android.apk) (arm64, ~20 MB) | Transfer to the phone and open it; allow "install unknown apps" when prompted |
 | iOS | [SpentTracker-unsigned.ipa](https://github.com/chickendqwd/Spent_Tracker/releases/latest/download/SpentTracker-unsigned.ipa) | Unsigned build: sign it on the iPhone with iLoader + SideStore (see below) |
 
 All builds are attached to [Releases](https://github.com/chickendqwd/Spent_Tracker/releases). The APK is signed with the development key, which is fine for testing but means a build produced on another machine cannot be installed over it.
@@ -166,10 +172,10 @@ Note: reinstalling (uninstall then install) clears the local Hive data; an upgra
 
 ```bash
 flutter analyze   # static analysis
-flutter test      # 98 tests: 58 logic/repository tests, 12 UI interaction tests, 2 appearance persistence tests, 24 layout/contrast UI tests
+flutter test      # 92 tests: logic/repository, UI interaction, budget linking, layout/contrast UI
 ```
 
-Current status: `flutter analyze` reports no issues; `flutter test` passes 98/98. `flutter build windows --debug` also succeeds, which confirms the native file-picker plugin compiles.
+Current status: `flutter analyze` reports no issues; `flutter test` passes 92/92. `flutter build windows --debug` also succeeds, which confirms the native file-picker plugin compiles.
 
 ## Money and exchange rates
 
@@ -197,7 +203,8 @@ Current status: `flutter analyze` reports no issues; `flutter test` passes 98/98
 | `v3.3.2` | Trend charts cover the full week/month with the line stopping at today, base currency switch now refreshes star and symbols live, new entries inherit the base currency, JPY symbol changed to 円 |
 | `v3.4` | Chinese/English/Japanese UI with preset categories following the language, neutral export identifiers that survive cross-language import, GBK CSV import, wider search matching, View all from the overview |
 | `v3.4.1` | "Due today" reminders clear once the entry is logged, budgets can use their own currency (with a global default), historical entries and imports store and reuse an exchange-rate snapshot |
-| `v4.0` | Bright visual refresh with cut-corner cards and pill filters, 10 selectable three-color palettes in Settings → Appearance, narrow-screen layout smoke checks |
+| `v4.0` | Bright visual refresh with cut-corner cards and pill filters, 10 selectable three-color palettes in Settings → Palette, narrow-screen layout smoke checks |
+| `v4.0.1` | Total/category budget auto-linking with recomputed derived total, overview per-category budget progress, dark/light toggle removed (palette only), plain circular "+" add buttons |
 
 ## Known limitations
 
