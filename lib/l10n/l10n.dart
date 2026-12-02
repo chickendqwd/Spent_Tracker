@@ -1,6 +1,5 @@
 import 'package:flutter/widgets.dart';
 
-import '../data/models/budget.dart';
 import '../data/models/category.dart';
 import '../data/models/currency.dart';
 import '../data/models/recurring_rule.dart';
@@ -26,9 +25,6 @@ extension L10nLabels on AppLocalizations {
 
   String txTypeByIndex(int index) =>
       index == 0 ? typeExpense : typeIncome;
-
-  String budgetType(BudgetType type) =>
-      type == BudgetType.total ? budgetTypeTotal : budgetTypeCategory;
 
   String frequency(RecurringFrequency frequency) => switch (frequency) {
         RecurringFrequency.weekly => freqWeekly,
@@ -80,9 +76,6 @@ extension L10nLabels on AppLocalizations {
         weekdayName(d.weekday),
       );
 
-  String monthTitleOf(DateTime d) =>
-      monthTitle('${d.year}', '${d.month}');
-
   String yearLabelOf(int year) => yearLabel('$year');
 
   /// 配色方案名称（10 套三色配色）
@@ -107,9 +100,6 @@ String categoryDisplayName(AppLocalizations l10n, Category? category) {
   if (key == null) return category.name;
   return PresetCategories.nameFor(key, l10n.localeName) ?? category.name;
 }
-
-/// 数值 → 千分位两位小数（无币种符号以外的格式差异）
-String localeNumber(num value) => value.toStringAsFixed(2);
 
 /// 货币展示名：预设币种跟随语言，非预设币种沿用用户填写的名称。
 String currencyDisplayName(AppLocalizations l10n, Currency currency) =>

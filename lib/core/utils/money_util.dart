@@ -11,6 +11,10 @@ class MoneyUtil {
     return '$symbol${NumberFormat('#,##0.00').format(cents / 100)}';
   }
 
+  /// 分 → 无符号千分位文本，如 123450 → "1,234.50"。小组件金额用，符号单独存。
+  static String plainText(int cents) =>
+      NumberFormat('#,##0.00').format(cents / 100);
+
   /// 用户输入（元，可含最多两位小数）→ 分。
   /// 非法输入（空、负、多余小数点等）返回 null。
   static int? parseToCents(String input) {

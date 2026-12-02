@@ -308,6 +308,25 @@ final thisMonthExpenseProvider = Provider<int>((ref) {
   return expense;
 });
 
+/// 本月收入总额（当前基准币种分）。
+final thisMonthIncomeProvider = Provider<int>((ref) {
+  final transactions = ref.watch(transactionProvider);
+  final currencies = ref.watch(currencyProvider);
+  final month = DateUtil.monthKey(DateTime.now());
+  var income = 0;
+  for (final t in transactions) {
+    if (t.transactionType != TransactionType.income) continue;
+    if (DateUtil.monthKey(DateUtil.fromDayKey(t.date)) != month) continue;
+    income += transactionCentsInBase(
+      currencies,
+      t.amount,
+      t.currency,
+      rateSnapshot: t.rateToSgd,
+    );
+  }
+  return income;
+});
+
 /// 本月各分类支出（当前基准币种分；key=-1 表示未分类）。
 final thisMonthExpenseByCategoryProvider = Provider<Map<int, int>>((ref) {
   final transactions = ref.watch(transactionProvider);

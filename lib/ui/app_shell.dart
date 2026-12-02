@@ -4,7 +4,12 @@ import 'package:quick_actions/quick_actions.dart';
 
 import '../core/notifications/notification_service.dart';
 import '../core/quick_entry/quick_entry_handler.dart';
+import '../core/widget/widget_service.dart';
+import '../core/widget/widget_snapshot_builder.dart';
 import '../l10n/l10n.dart';
+import '../state/budget_providers.dart';
+import '../state/currency_providers.dart';
+import '../state/language_providers.dart';
 import '../state/reminder_providers.dart';
 import 'overview/overview_page.dart';
 import 'settings/settings_page.dart';
@@ -60,6 +65,7 @@ class _AppShellState extends ConsumerState<AppShell>
         final l10n = context.l10n;
         await _setupQuickActions(l10n);
         await _rescheduleOnStart(l10n);
+        _syncWidget();
       } catch (_) {}
     });
   }
@@ -99,6 +105,31 @@ class _AppShellState extends ConsumerState<AppShell>
     );
   }
 
+  /// 组装当前快照并写入共享容器、刷新小组件。
+  /// 收支、预算、基准币种或语言任一变化时触发。
+  void _syncWidget() {
+    final currencies = ref.read(currencyProvider);
+    final base = ref.read(baseCurrencyProvider);
+    final totalBudget = ref.read(totalBudgetProvider);
+    final budgetCents = totalBudget == null
+        ? 0
+        : budgetCentsInBase(
+            currencies,
+            totalBudget.amount,
+            totalBudget.currencyCode,
+          );
+    final manualLocale = ref.read(languageProvider)?.languageCode;
+    final snapshot = buildWidgetSnapshot(
+      expenseCents: ref.read(thisMonthExpenseProvider),
+      incomeCents: ref.read(thisMonthIncomeProvider),
+      budgetCents: budgetCents > 0 ? budgetCents : null,
+      currencySymbol: base.symbol,
+      locale: manualLocale ?? context.l10n.localeName,
+      now: DateTime.now(),
+    );
+    WidgetService.instance.sync(snapshot);
+  }
+
   @override
   void dispose() {
     _controller.dispose();
@@ -114,6 +145,14 @@ class _AppShellState extends ConsumerState<AppShell>
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+
+    // 数据变化即重算并同步小组件（通道缺失时 service 内部静默降级）
+    ref.listen(thisMonthExpenseProvider, (_, _) => _syncWidget());
+    ref.listen(thisMonthIncomeProvider, (_, _) => _syncWidget());
+    ref.listen(totalBudgetProvider, (_, _) => _syncWidget());
+    ref.listen(baseCurrencyProvider, (_, _) => _syncWidget());
+    ref.listen(languageProvider, (_, _) => _syncWidget());
+
     // 设置页不展示「记一笔」悬浮入口
     final showEntryButton = _index != 2;
     return Scaffold(
