@@ -57,8 +57,9 @@ class _AppShellState extends ConsumerState<AppShell>
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       // 平台通道缺失（如测试环境）时静默降级，不影响页面渲染
       try {
-        await _setupQuickActions(context.l10n);
-        await _rescheduleOnStart(context.l10n);
+        final l10n = context.l10n;
+        await _setupQuickActions(l10n);
+        await _rescheduleOnStart(l10n);
       } catch (_) {}
     });
   }
