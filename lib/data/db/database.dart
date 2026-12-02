@@ -89,7 +89,49 @@ Future<void> _openBoxesAndSeed() async {
   await _seedPresetCategoriesIfNeeded();
   await _seedPresetCurrenciesIfNeeded();
   await _backfillTransactionRates();
+  await _consolidateCategoryBudgets();
 }
+
+/// v4.1.1 迁移：把同月份、同分类的多条分类预算合并成一条，金额按 SGD 基准
+/// 换算后累加，保留每组第一条及其币种。幂等：每组只有一条时不动。
+Future<void> _consolidateCategoryBudgets() async {
+  final categoryBudgets = Db.budgets.values
+      .where((b) =>
+          b.type == BudgetType.category.index && b.categoryId != null)
+      .toList();
+  final groups = <String, List<Budget>>{};
+  for (final b in categoryBudgets) {
+    final key = '${b.month}#${b.categoryId}';
+    (groups[key] ??= <Budget>[]).add(b);
+  }
+
+  for (final group in groups.values) {
+    if (group.length < 2) continue;
+    final keeper = group.first;
+    var sgdCents = 0;
+    for (final b in group) {
+      sgdCents += _toSgdCents(b);
+    }
+    final keeperRate = _budgetSgdRate(keeper.currencyCode);
+    keeper.amount =
+        keeperRate > 0 ? (sgdCents / keeperRate).round() : sgdCents;
+    await keeper.save();
+    for (final extra in group.skip(1)) {
+      final k = extra.key;
+      if (k is int) await Db.budgets.delete(k);
+    }
+  }
+}
+
+/// 预算币种对 SGD 的汇率；未知币种按 1 处理（等价旧 SGD 口径）。
+double _budgetSgdRate(String code) {
+  if (code == 'SGD') return 1.0;
+  return Db.currencies.get(code)?.rateToSgd ?? 1.0;
+}
+
+/// 预算金额换算为 SGD 分（四舍五入）。
+int _toSgdCents(Budget b) =>
+    (b.amount * _budgetSgdRate(b.currencyCode)).round();
 
 /// v3.4.1 迁移：旧账目没有汇率快照（rateToSgd），用「当前」汇率补写一次并永久固定。
 ///

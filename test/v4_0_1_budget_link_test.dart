@@ -151,7 +151,7 @@ void main() {
     expect(totalOf(container.read(budgetProvider)), isNull);
   });
 
-  test('手动总预算不参与分类回算，删除分类后仍保留', () async {
+  test('手动总预算编辑分类时不变，删除分类后按被删金额扣减', () async {
     final container = newContainer();
     final notifier = container.read(budgetProvider.notifier);
     await notifier.add(
@@ -176,8 +176,9 @@ void main() {
     await notifier.remove(firstCat.key as int);
     refresh(container);
     final total = totalOf(container.read(budgetProvider));
+    // v4.1.1 起删除分类也要扣减：被删分类金额已改为 20000
     expect(total, isNotNull);
-    expect(total!.amount, 100000);
+    expect(total!.amount, 80000);
     expect(total.isAutoDerived, isFalse);
   });
 }

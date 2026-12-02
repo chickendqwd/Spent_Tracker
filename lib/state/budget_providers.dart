@@ -36,11 +36,42 @@ class BudgetNotifier extends Notifier<List<Budget>> {
   }
 
   Future<int> add(Budget budget, {bool mergeIntoTotal = false}) async {
-    final key = await const BudgetRepository().add(budget);
+    final repo = const BudgetRepository();
     if (budget.budgetType == BudgetType.category) {
+      // 同月份、同分类已有预算时合并成一条，避免重复分类只显示一个
+      final key = await _mergeIntoExistingCategory(repo, budget);
       await _syncTotalOnAddCategory(budget, mergeIntoTotal);
+      return key;
     }
-    return key;
+    return repo.add(budget);
+  }
+
+  /// 同月份、同分类已有预算时，把新金额按基准币种换算后累加进已有那条，
+  /// 该分类在数据库中始终只保留一条；否则正常新增。
+  Future<int> _mergeIntoExistingCategory(
+    BudgetRepository repo,
+    Budget budget,
+  ) async {
+    Budget? existing;
+    for (final b in repo.getAll()) {
+      if (b.month == budget.month &&
+          b.budgetType == BudgetType.category &&
+          b.categoryId != null &&
+          b.categoryId == budget.categoryId) {
+        existing = b;
+        break;
+      }
+    }
+    if (existing == null) return repo.add(budget);
+
+    final currencies = ref.read(currencyProvider);
+    final baseSum =
+        toBaseCents(currencies, existing.amount, existing.currencyCode) +
+        toBaseCents(currencies, budget.amount, budget.currencyCode);
+    existing.amount =
+        _baseCentsTo(currencies, baseSum, existing.currencyCode);
+    await repo.update(existing);
+    return existing.key as int;
   }
 
   /// 新增分类预算前，判断它与总预算的关系（v4.0.2）：
@@ -81,8 +112,29 @@ class BudgetNotifier extends Notifier<List<Budget>> {
     final budget = repo.getAll().firstWhere((b) => b.key == key);
     await repo.delete(key);
     if (budget.budgetType == BudgetType.category) {
+      // 自动派生总预算：按剩余分类整体重算
       await _recomputeAutoTotal(budget.month);
+      // 手动总预算：按被删分类金额扣减（其它行为不变）
+      await _reduceManualTotal(repo, budget);
     }
+  }
+
+  /// 手动总预算不随分类自动重算，但删除分类时要按被删分类金额扣减，
+  /// 最低扣到 0，不出现负数。
+  Future<void> _reduceManualTotal(BudgetRepository repo, Budget removed) async {
+    final monthBudgets =
+        repo.getAll().where((b) => b.month == removed.month).toList();
+    final total = _totalOf(monthBudgets);
+    if (total == null || total.isAutoDerived) return;
+
+    final currencies = ref.read(currencyProvider);
+    final totalBase =
+        toBaseCents(currencies, total.amount, total.currencyCode);
+    final removedBase =
+        toBaseCents(currencies, removed.amount, removed.currencyCode);
+    final newBase = (totalBase - removedBase).clamp(0, totalBase);
+    total.amount = _baseCentsTo(currencies, newBase, total.currencyCode);
+    await repo.update(total);
   }
 
   /// 新增分类预算时联动总预算：
