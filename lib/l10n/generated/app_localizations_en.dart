@@ -96,6 +96,35 @@ class AppLocalizationsEn extends AppLocalizations {
   String get fabAdd => 'Add entry';
 
   @override
+  String get reminderTitle => 'Bookkeeping reminder';
+
+  @override
+  String get reminderSettingsSubtitle =>
+      'Daily reminder; skipped on days you already log';
+
+  @override
+  String get reminderEnable => 'Enable reminder';
+
+  @override
+  String get reminderTimeLabel => 'Reminder time';
+
+  @override
+  String get reminderPickTime => 'Pick reminder time';
+
+  @override
+  String get reminderNotificationTitle => 'You haven’t logged today';
+
+  @override
+  String get reminderNotificationBody =>
+      'Tap here to add an entry and keep the habit';
+
+  @override
+  String get quickAddExpense => 'Add expense';
+
+  @override
+  String get quickAddIncome => 'Add income';
+
+  @override
   String get typeExpense => 'Expense';
 
   @override

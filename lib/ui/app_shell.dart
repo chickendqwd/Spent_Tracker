@@ -1,7 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:quick_actions/quick_actions.dart';
 
+import '../core/notifications/notification_service.dart';
+import '../core/quick_entry/quick_entry_handler.dart';
 import '../l10n/l10n.dart';
+import '../state/reminder_providers.dart';
 import 'overview/overview_page.dart';
 import 'settings/settings_page.dart';
 import 'transactions/transaction_list_page.dart';
@@ -43,6 +47,56 @@ class _AppShellState extends ConsumerState<AppShell>
     TransactionListPage(),
     SettingsPage(),
   ];
+
+  @override
+  void initState() {
+    super.initState();
+    // 通知点击 → 打开支出录入面板
+    NotificationService.instance.onNotificationTap =
+        () => handleQuickEntry(isExpense: true);
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      // 平台通道缺失（如测试环境）时静默降级，不影响页面渲染
+      try {
+        await _setupQuickActions(context.l10n);
+        await _rescheduleOnStart(context.l10n);
+      } catch (_) {}
+    });
+  }
+
+  /// 长按桌面图标：记支出 / 记收入两个快捷项。
+  Future<void> _setupQuickActions(AppLocalizations l10n) async {
+    final quickActions = QuickActions();
+    await quickActions.setShortcutItems(<ShortcutItem>[
+      ShortcutItem(
+        type: 'add_expense',
+        localizedTitle: l10n.quickAddExpense,
+        icon: 'ic_launcher',
+      ),
+      ShortcutItem(
+        type: 'add_income',
+        localizedTitle: l10n.quickAddIncome,
+        icon: 'ic_launcher',
+      ),
+    ]);
+    await quickActions.initialize((type) {
+      handleQuickEntry(isExpense: type == 'add_expense');
+    });
+  }
+
+  /// App 启动时按当前设置重排下一次提醒（覆盖重启后通知丢失的情况）。
+  Future<void> _rescheduleOnStart(AppLocalizations l10n) async {
+    final enabled = ref.read(reminderEnabledProvider);
+    final t = ref.read(reminderTimeProvider);
+    final booked = ref.read(todayBookedProvider);
+    await NotificationService.instance.reschedule(
+      enabled: enabled,
+      hour: t.hour,
+      minute: t.minute,
+      alreadyBookedToday: booked,
+      title: l10n.reminderNotificationTitle,
+      body: l10n.reminderNotificationBody,
+    );
+  }
 
   @override
   void dispose() {

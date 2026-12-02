@@ -12,6 +12,7 @@ import 'import_page.dart';
 import 'language_page.dart';
 import 'palette_page.dart';
 import 'recurring_rules_page.dart';
+import 'reminder_page.dart';
 
 /// 设置主页：语言 + 外观、分类/预算/周期、年报、货币、导入导出。
 /// 分组标题 + 斜切角卡片承载条目，保持与总览页同一套视觉语言。
@@ -44,6 +45,14 @@ class SettingsPage extends StatelessWidget {
                   subtitle: l10n.settingsLanguageSubtitle,
                   onTap: () => Navigator.of(context).push(
                     MaterialPageRoute(builder: (_) => const LanguagePage()),
+                  ),
+                ),
+                _Entry(
+                  icon: Icons.alarm_outlined,
+                  title: l10n.reminderTitle,
+                  subtitle: l10n.reminderSettingsSubtitle,
+                  onTap: () => Navigator.of(context).push(
+                    MaterialPageRoute(builder: (_) => const ReminderPage()),
                   ),
                 ),
               ],

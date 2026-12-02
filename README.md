@@ -86,6 +86,10 @@ A personal expense tracker for recording spending and income, with time-based an
 - **10 color schemes**: Settings → Palette lets you pick from 10 three-color palettes; the default stays the black/gray neutral scheme, and the choice persists across launches
 - **Layout smoke checks**: narrow-screen (iPhone SE / 360dp) layout tests cover overview, list, settings, entry sheet and detail sheet; palette contrast is checked against WCAG relative-luminance ratios
 
+### v4.1 — Bookkeeping reminders and quick-entry shortcuts
+- **Daily reminder (F3)**: a local notification fires at a set time (default 21:00, adjustable) on days you have not logged anything; once you log an entry that day it is skipped, and the day resets at midnight. Tapping the notification opens the entry sheet. Time zone is fixed to Asia/Singapore rather than the device default, and the next reminder is re-scheduled on app launch (also covering device restarts). Toggle and time live in a new Settings → Reminder page
+- **Quick-entry shortcuts (F2)**: long-press the app icon to choose Add expense / Add income, which opens the entry sheet pre-set to that type (amount left for you to fill). Nothing is booked in the background; both notifications and shortcuts always require your in-app confirmation
+
 ### v4.0.2 — Budget merge prompt, colored total breakdown, category icons, trend axis fix
 - **Merge prompt when a total exists**: adding a category budget while a total budget already exists asks whether to fold it into the total. If the combined category budgets (existing + new) would already exceed the total, it is merged directly without asking. Declining keeps the total unchanged and the category stays a sub-item
 - **Colored total-budget breakdown**: the total-budget bar is split into colored segments, one per category budget, so each category's share of the total is visible at a glance; the unallocated part stays neutral
@@ -135,6 +139,7 @@ test/
 ├── v3_4_1_test.dart                # rate snapshots (freeze + migration), due-today clearing, budget currency UI
 ├── v4_0_1_budget_link_test.dart    # total/category budget auto-linking, derived total recompute, manual total preserved
 ├── v4_0_2_budget_merge_test.dart   # merge decision (autoDerive/ask/merge) and total merge on category add
+├── v4_1_reminder_test.dart         # next reminder time: today/tomorrow on booked or past time
 ├── palette_contrast_test.dart      # WCAG contrast ratios for all 10 color schemes
 ├── ui_layout_smoke_test.dart       # narrow-screen overflow smoke: overview, list, settings, entry/detail sheets
 └── widget_test.dart                # UI flows: entry, edit confirmation, category deletion, monthly summary, search, trend ranges, currency page, scheme selection
@@ -144,7 +149,7 @@ test/
 
 | Platform | File | Install |
 |---|---|---|
-| Android | [SpentTracker-4.0.2-android.apk](https://github.com/chickendqwd/Spent_Tracker/releases/latest/download/SpentTracker-4.0.2-android.apk) (arm64, ~20 MB) | Transfer to the phone and open it; allow "install unknown apps" when prompted |
+| Android | [SpentTracker-4.1.0-android.apk](https://github.com/chickendqwd/Spent_Tracker/releases/latest/download/SpentTracker-4.1.0-android.apk) (arm64, ~20 MB) | Transfer to the phone and open it; allow "install unknown apps" when prompted |
 | iOS | [SpentTracker-unsigned.ipa](https://github.com/chickendqwd/Spent_Tracker/releases/latest/download/SpentTracker-unsigned.ipa) | Unsigned build: sign it on the iPhone with iLoader + SideStore (see below) |
 
 All builds are attached to [Releases](https://github.com/chickendqwd/Spent_Tracker/releases). The APK is signed with the development key, which is fine for testing but means a build produced on another machine cannot be installed over it.
@@ -179,10 +184,10 @@ Note: reinstalling (uninstall then install) clears the local Hive data; an upgra
 
 ```bash
 flutter analyze   # static analysis
-flutter test      # 96 tests: logic/repository, UI interaction, budget linking/merge, layout/contrast UI
+flutter test      # 100 tests: logic/repository, UI interaction, budget linking/merge, reminders, layout/contrast UI
 ```
 
-Current status: `flutter analyze` reports no issues; `flutter test` passes 96/96. `flutter build windows --debug` also succeeds, which confirms the native file-picker plugin compiles.
+Current status: `flutter analyze` reports no issues; `flutter test` passes 100/100. `flutter build windows --debug` also succeeds, which confirms the native file-picker plugin compiles.
 
 ## Money and exchange rates
 
@@ -213,6 +218,7 @@ Current status: `flutter analyze` reports no issues; `flutter test` passes 96/96
 | `v4.0` | Bright visual refresh with cut-corner cards and pill filters, 10 selectable three-color palettes in Settings → Palette, narrow-screen layout smoke checks |
 | `v4.0.1` | Total/category budget auto-linking with recomputed derived total, overview per-category budget progress, dark/light toggle removed (palette only), plain circular "+" add buttons |
 | `v4.0.2` | Merge prompt (or auto-merge when over total) on category add, colored segmented total-budget breakdown, category emoji on budget rows, trend y-axis top overlap fixed |
+| `v4.1` | Daily local-notification reminder (skipped once booked, Asia/Singapore, re-scheduled on launch) and long-press quick-entry shortcuts for expense/income; always require in-app confirmation |
 
 ## Known limitations
 

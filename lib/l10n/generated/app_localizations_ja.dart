@@ -96,6 +96,33 @@ class AppLocalizationsJa extends AppLocalizations {
   String get fabAdd => '記録する';
 
   @override
+  String get reminderTitle => '記帳リマインダー';
+
+  @override
+  String get reminderSettingsSubtitle => '毎日定時に通知、記帳済みの日は通知しない';
+
+  @override
+  String get reminderEnable => 'リマインダーを有効化';
+
+  @override
+  String get reminderTimeLabel => '通知時刻';
+
+  @override
+  String get reminderPickTime => '通知時刻を選択';
+
+  @override
+  String get reminderNotificationTitle => '今日はまだ記帳していません';
+
+  @override
+  String get reminderNotificationBody => 'ここをタップして記録しましょう';
+
+  @override
+  String get quickAddExpense => '支出を記録';
+
+  @override
+  String get quickAddIncome => '収入を記録';
+
+  @override
   String get typeExpense => '支出';
 
   @override

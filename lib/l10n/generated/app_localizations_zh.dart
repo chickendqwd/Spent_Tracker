@@ -96,6 +96,33 @@ class AppLocalizationsZh extends AppLocalizations {
   String get fabAdd => '记一笔';
 
   @override
+  String get reminderTitle => '记账提醒';
+
+  @override
+  String get reminderSettingsSubtitle => '每日定点提醒，记过账当天不提醒';
+
+  @override
+  String get reminderEnable => '开启记账提醒';
+
+  @override
+  String get reminderTimeLabel => '提醒时间';
+
+  @override
+  String get reminderPickTime => '选择提醒时间';
+
+  @override
+  String get reminderNotificationTitle => '今天还没记账哦';
+
+  @override
+  String get reminderNotificationBody => '点这里记一笔，养成每天记账的习惯';
+
+  @override
+  String get quickAddExpense => '记支出';
+
+  @override
+  String get quickAddIncome => '记收入';
+
+  @override
   String get typeExpense => '支出';
 
   @override

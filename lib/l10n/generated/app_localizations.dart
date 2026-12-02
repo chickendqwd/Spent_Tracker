@@ -268,6 +268,60 @@ abstract class AppLocalizations {
   /// **'记一笔'**
   String get fabAdd;
 
+  /// No description provided for @reminderTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'记账提醒'**
+  String get reminderTitle;
+
+  /// No description provided for @reminderSettingsSubtitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'每日定点提醒，记过账当天不提醒'**
+  String get reminderSettingsSubtitle;
+
+  /// No description provided for @reminderEnable.
+  ///
+  /// In zh, this message translates to:
+  /// **'开启记账提醒'**
+  String get reminderEnable;
+
+  /// No description provided for @reminderTimeLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'提醒时间'**
+  String get reminderTimeLabel;
+
+  /// No description provided for @reminderPickTime.
+  ///
+  /// In zh, this message translates to:
+  /// **'选择提醒时间'**
+  String get reminderPickTime;
+
+  /// No description provided for @reminderNotificationTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'今天还没记账哦'**
+  String get reminderNotificationTitle;
+
+  /// No description provided for @reminderNotificationBody.
+  ///
+  /// In zh, this message translates to:
+  /// **'点这里记一笔，养成每天记账的习惯'**
+  String get reminderNotificationBody;
+
+  /// No description provided for @quickAddExpense.
+  ///
+  /// In zh, this message translates to:
+  /// **'记支出'**
+  String get quickAddExpense;
+
+  /// No description provided for @quickAddIncome.
+  ///
+  /// In zh, this message translates to:
+  /// **'记收入'**
+  String get quickAddIncome;
+
   /// No description provided for @typeExpense.
   ///
   /// In zh, this message translates to:
