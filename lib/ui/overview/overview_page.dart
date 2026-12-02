@@ -87,6 +87,15 @@ class OverviewPage extends ConsumerWidget {
                 ),
                 used: thisMonthExpense,
                 symbol: baseSymbol,
+                // 各分类预算（基准分），用于总预算彩色分段占比
+                segments: [
+                  for (final b in categoryBudgets.values)
+                    budgetCentsInBase(
+                      currencies,
+                      b.amount,
+                      b.currencyCode,
+                    ),
+                ],
               ),
             ],
             if (categoryBudgets.isNotEmpty) ...[
@@ -319,24 +328,26 @@ class _MiniStat extends StatelessWidget {
   }
 }
 
-/// 本月预算：已用 / 总额进度条；超支标红。
+/// 本月预算：已用 / 总额；进度条按各分类预算做彩色分段，直观看出占比；超支标红。
 class _BudgetCard extends StatelessWidget {
   const _BudgetCard({
     required this.budgetAmount,
     required this.used,
     required this.symbol,
+    required this.segments,
   });
 
   final int budgetAmount;
   final int used;
   final String symbol;
 
+  /// 各分类预算金额（基准分），决定彩色分段比例。
+  final List<int> segments;
+
   @override
   Widget build(BuildContext context) {
     final palette = context.palette;
     final over = used > budgetAmount;
-    final progress =
-        budgetAmount <= 0 ? 0.0 : (used / budgetAmount).clamp(0.0, 1.0);
     final color = over ? palette.expense : palette.primary;
 
     return SlantCard(
@@ -355,15 +366,7 @@ class _BudgetCard extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 12),
-          ClipRRect(
-            borderRadius: BorderRadius.circular(4),
-            child: LinearProgressIndicator(
-              value: progress,
-              minHeight: 8,
-              color: color,
-              backgroundColor: palette.divider,
-            ),
-          ),
+          _segmentBar(palette),
           if (over) ...[
             const SizedBox(height: 8),
             Row(
@@ -379,6 +382,37 @@ class _BudgetCard extends StatelessWidget {
           ],
         ],
       ),
+    );
+  }
+
+  /// 彩色分段条：每段一个分类预算，颜色取图表色板；未分配部分用底色。
+  Widget _segmentBar(AppPalette palette) {
+    final bars = <Widget>[];
+    var allocated = 0;
+    for (var i = 0; i < segments.length; i++) {
+      final seg = segments[i];
+      if (seg <= 0) continue;
+      bars.add(Expanded(
+        flex: seg,
+        child: Container(
+          color: palette.chartPalette[i % palette.chartPalette.length],
+        ),
+      ));
+      allocated += seg;
+    }
+    final remaining = budgetAmount - allocated;
+    if (remaining > 0) {
+      bars.add(Expanded(
+        flex: remaining,
+        child: Container(color: palette.divider),
+      ));
+    }
+    if (bars.isEmpty) {
+      bars.add(Expanded(child: Container(color: palette.divider)));
+    }
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(4),
+      child: SizedBox(height: 10, child: Row(children: bars)),
     );
   }
 }
@@ -430,6 +464,11 @@ class _CategoryBudgetCard extends ConsumerWidget {
                   children: [
                     Row(
                       children: [
+                        Text(
+                          categoryByKey[entry.key]?.displayIcon ?? '📦',
+                          style: const TextStyle(fontSize: 14),
+                        ),
+                        const SizedBox(width: 6),
                         Expanded(
                           child: Text(
                             name,
@@ -506,7 +545,7 @@ class _TrendCard extends ConsumerWidget {
                 minX: 0,
                 maxX: (trend.length - 1).toDouble(),
                 minY: 0,
-                maxY: _maxY(trend) * 1.15,
+                maxY: _chartMaxY(trend),
                 gridData: FlGridData(
                   show: true,
                   drawVerticalLine: false,
@@ -525,9 +564,16 @@ class _TrendCard extends ConsumerWidget {
                       showTitles: true,
                       reservedSize: 40,
                       interval: _niceInterval(trend),
-                      getTitlesWidget: (v, meta) => Text(
-                        (v / 100).toStringAsFixed(0),
-                        style: TextStyle(fontSize: 10, color: palette.muted),
+                      getTitlesWidget: (v, meta) => Padding(
+                        // 顶部标签下移，避免贴住绘图区上沿被裁切/重叠
+                        padding: EdgeInsets.only(
+                          top: v >= _chartMaxY(trend) ? 6 : 0,
+                        ),
+                        child: Text(
+                          (v / 100).toStringAsFixed(0),
+                          style:
+                              TextStyle(fontSize: 10, color: palette.muted),
+                        ),
                       ),
                     ),
                   ),
@@ -701,6 +747,15 @@ class _TrendCard extends ConsumerWidget {
       m = m > p.income ? m : p.income.toDouble();
     }
     return m;
+  }
+
+  /// Y 轴上界：取整刻度的整数倍并比数据最高点高出一档，
+  /// 使顶部标签落在网格线上、数据点不贴顶，避免顶部重叠。
+  double _chartMaxY(List<TrendBucket> trend) {
+    final dataMax = _maxY(trend);
+    final iv = _niceInterval(trend);
+    if (iv <= 0) return 1;
+    return ((dataMax / iv).floor() + 1) * iv;
   }
 
   double _niceInterval(List<TrendBucket> trend) {

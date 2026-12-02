@@ -73,10 +73,13 @@ void main() {
     expect(list.where((b) => b.type == BudgetType.category.index), hasLength(1));
   });
 
-  test('已有派生总预算时，后续分类预算累加进派生总额', () async {
+  test('已有派生总预算时，并入的分类预算累加进派生总额', () async {
     final container = newContainer();
     await container.read(budgetProvider.notifier).add(cat(1, 50000));
-    await container.read(budgetProvider.notifier).add(cat(2, 30000));
+    // v4.0.2 起是否累加由调用方决定（UI 询问/超出自动并入），这里显式并入
+    await container
+        .read(budgetProvider.notifier)
+        .add(cat(2, 30000), mergeIntoTotal: true);
     refresh(container);
 
     final list = container.read(budgetProvider);

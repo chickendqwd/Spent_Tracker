@@ -34,6 +34,12 @@ class AppLocalizationsJa extends AppLocalizations {
   String get commonDelete => '削除';
 
   @override
+  String get commonYes => 'はい';
+
+  @override
+  String get commonNo => 'いいえ';
+
+  @override
   String get commonEdit => '編集';
 
   @override
@@ -502,6 +508,12 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get budgetsAdd => '予算を追加';
+
+  @override
+  String get budgetsMergeTitle => '合計予算に追加しますか？';
+
+  @override
+  String get budgetsMergeBody => 'このカテゴリ予算の金額を合計予算に追加しますか？';
 
   @override
   String budgetsCategoryWith(String name) {

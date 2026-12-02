@@ -15,6 +15,18 @@ final budgetsBoxEventsProvider = StreamProvider<BoxEvent>((ref) {
   return Db.budgets.watch();
 });
 
+/// 新增分类预算时，对「是否并入总预算」的决策（v4.0.2）。
+enum CategoryTotalMerge {
+  /// 当月无总预算：自动派生总预算。
+  autoDerive,
+
+  /// 分类总额已超过总预算：直接并入，无需询问。
+  merge,
+
+  /// 未超过总预算：需要询问用户是否并入。
+  ask,
+}
+
 /// 预算状态：监听 Hive 盒子变化。
 class BudgetNotifier extends Notifier<List<Budget>> {
   @override
@@ -23,12 +35,38 @@ class BudgetNotifier extends Notifier<List<Budget>> {
     return const BudgetRepository().getAll();
   }
 
-  Future<int> add(Budget budget) async {
+  Future<int> add(Budget budget, {bool mergeIntoTotal = false}) async {
     final key = await const BudgetRepository().add(budget);
     if (budget.budgetType == BudgetType.category) {
-      await _syncTotalOnAddCategory(budget);
+      await _syncTotalOnAddCategory(budget, mergeIntoTotal);
     }
     return key;
+  }
+
+  /// 新增分类预算前，判断它与总预算的关系（v4.0.2）：
+  /// - 当月无总预算 → [CategoryTotalMerge.autoDerive]，自动派生；
+  /// - 已有分类 + 新分类的基准分总额超过总预算 → [CategoryTotalMerge.merge]，
+  ///   直接并入，无需询问；
+  /// - 未超过 → [CategoryTotalMerge.ask]，由用户决定是否并入。
+  CategoryTotalMerge decideCategoryTotalMerge(Budget cat) {
+    final repo = const BudgetRepository();
+    final monthBudgets =
+        repo.getAll().where((b) => b.month == cat.month).toList();
+    final total = _totalOf(monthBudgets);
+    if (total == null) return CategoryTotalMerge.autoDerive;
+
+    final currencies = ref.read(currencyProvider);
+    var catsBase = 0;
+    for (final c in monthBudgets
+        .where((b) => b.budgetType == BudgetType.category)) {
+      catsBase += toBaseCents(currencies, c.amount, c.currencyCode);
+    }
+    final newBase = toBaseCents(currencies, cat.amount, cat.currencyCode);
+    final totalBase =
+        toBaseCents(currencies, total.amount, total.currencyCode);
+    return catsBase + newBase > totalBase
+        ? CategoryTotalMerge.merge
+        : CategoryTotalMerge.ask;
   }
 
   Future<void> update(Budget budget) async {
@@ -47,11 +85,11 @@ class BudgetNotifier extends Notifier<List<Budget>> {
     }
   }
 
-  /// 新增分类预算时联动总预算（v4.0.1）：
+  /// 新增分类预算时联动总预算：
   /// - 该月无总预算：自动补一条同额、同币种的派生总预算；
-  /// - 已有派生总预算：把这条分类金额累加进去；
-  /// - 已有手动总预算：总预算不动，分类作为子项。
-  Future<void> _syncTotalOnAddCategory(Budget cat) async {
+  /// - [merge] 为 true：把这条分类金额累加进已有总预算（手动/派生都加）；
+  /// - [merge] 为 false：总预算不动，分类作为子项。
+  Future<void> _syncTotalOnAddCategory(Budget cat, bool merge) async {
     final repo = const BudgetRepository();
     final monthBudgets =
         repo.getAll().where((b) => b.month == cat.month).toList();
@@ -66,7 +104,7 @@ class BudgetNotifier extends Notifier<List<Budget>> {
       ));
       return;
     }
-    if (!total.isAutoDerived) return;
+    if (!merge) return;
 
     final currencies = ref.read(currencyProvider);
     final catBase =

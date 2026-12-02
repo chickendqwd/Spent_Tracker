@@ -148,6 +148,18 @@ abstract class AppLocalizations {
   /// **'删除'**
   String get commonDelete;
 
+  /// No description provided for @commonYes.
+  ///
+  /// In zh, this message translates to:
+  /// **'是'**
+  String get commonYes;
+
+  /// No description provided for @commonNo.
+  ///
+  /// In zh, this message translates to:
+  /// **'否'**
+  String get commonNo;
+
   /// No description provided for @commonEdit.
   ///
   /// In zh, this message translates to:
@@ -1029,6 +1041,18 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'新增预算'**
   String get budgetsAdd;
+
+  /// No description provided for @budgetsMergeTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'加入总预算？'**
+  String get budgetsMergeTitle;
+
+  /// No description provided for @budgetsMergeBody.
+  ///
+  /// In zh, this message translates to:
+  /// **'是否把这条分类预算的金额加入总预算？'**
+  String get budgetsMergeBody;
 
   /// No description provided for @budgetsCategoryWith.
   ///

@@ -142,18 +142,54 @@ class BudgetSettingsPage extends ConsumerWidget {
     );
     if (result == null || !context.mounted) return;
     final month = ref.read(budgetMonthProvider);
-    await ref.read(budgetProvider.notifier).add(
-          Budget(
-            type: result.type.index,
-            categoryId: result.type == BudgetType.category
-                ? result.categoryId
-                : null,
-            month: month,
-            // 金额与币种一起存，展示时再换算到基准
-            amount: result.amountCents,
-            currency: result.currency,
+    final budget = Budget(
+      type: result.type.index,
+      categoryId: result.type == BudgetType.category
+          ? result.categoryId
+          : null,
+      month: month,
+      // 金额与币种一起存，展示时再换算到基准
+      amount: result.amountCents,
+      currency: result.currency,
+    );
+    final notifier = ref.read(budgetProvider.notifier);
+    var merge = false;
+    if (result.type == BudgetType.category) {
+      final decision = notifier.decideCategoryTotalMerge(budget);
+      if (decision == CategoryTotalMerge.merge) {
+        // 分类总额已超过总预算：直接并入，无需询问
+        merge = true;
+      } else if (decision == CategoryTotalMerge.ask) {
+        final confirmed = await _confirmMerge(context);
+        if (!context.mounted) return;
+        merge = confirmed == true;
+      }
+      // autoDerive：当月无总预算，Notifier 自动派生，merge 标志无关
+    }
+    if (!context.mounted) return;
+    await notifier.add(budget, mergeIntoTotal: merge);
+  }
+
+  /// 询问用户是否把这条分类预算并入总预算。
+  Future<bool?> _confirmMerge(BuildContext context) {
+    final l10n = context.l10n;
+    return showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(l10n.budgetsMergeTitle),
+        content: Text(l10n.budgetsMergeBody),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(false),
+            child: Text(l10n.commonNo),
           ),
-        );
+          FilledButton(
+            onPressed: () => Navigator.of(ctx).pop(true),
+            child: Text(l10n.commonYes),
+          ),
+        ],
+      ),
+    );
   }
 }
 
@@ -202,9 +238,23 @@ class _BudgetTile extends ConsumerWidget {
     return Card(
       margin: const EdgeInsets.symmetric(vertical: 6),
       child: ListTile(
-        leading: Icon(
-          isTotal ? Icons.savings_outlined : Icons.category_outlined,
-        ),
+        leading: isTotal
+            ? const Icon(Icons.savings_outlined)
+            : Container(
+                width: 40,
+                height: 40,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  color: Theme.of(context)
+                      .colorScheme
+                      .surfaceContainerHighest,
+                  shape: BoxShape.circle,
+                ),
+                child: Text(
+                  category?.displayIcon ?? '📦',
+                  style: const TextStyle(fontSize: 18),
+                ),
+              ),
         title: Text(label),
         subtitle: Column(
           crossAxisAlignment: CrossAxisAlignment.start,

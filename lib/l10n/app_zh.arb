@@ -8,6 +8,8 @@
   "commonCancel": "取消",
   "commonSave": "保存",
   "commonDelete": "删除",
+  "commonYes": "是",
+  "commonNo": "否",
   "commonEdit": "编辑",
   "commonMore": "更多…",
   "commonCustom": "自定义",
@@ -265,6 +267,8 @@
   },
   "budgetsEmpty": "本月尚未设置预算\n点右下角「+」添加",
   "budgetsAdd": "新增预算",
+  "budgetsMergeTitle": "加入总预算？",
+  "budgetsMergeBody": "是否把这条分类预算的金额加入总预算？",
   "budgetsCategoryWith": "分类预算 · {name}",
   "@budgetsCategoryWith": {
     "placeholders": {

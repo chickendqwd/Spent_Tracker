@@ -34,6 +34,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get commonDelete => '删除';
 
   @override
+  String get commonYes => '是';
+
+  @override
+  String get commonNo => '否';
+
+  @override
   String get commonEdit => '编辑';
 
   @override
@@ -501,6 +507,12 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get budgetsAdd => '新增预算';
+
+  @override
+  String get budgetsMergeTitle => '加入总预算？';
+
+  @override
+  String get budgetsMergeBody => '是否把这条分类预算的金额加入总预算？';
 
   @override
   String budgetsCategoryWith(String name) {
