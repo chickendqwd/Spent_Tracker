@@ -15,10 +15,12 @@ import '../../l10n/l10n.dart';
 import '../../state/budget_providers.dart';
 import '../../state/category_providers.dart';
 import '../../state/currency_providers.dart';
+import '../../state/gmail_providers.dart';
 import '../../state/recurring_rule_providers.dart';
 import '../../state/summary_providers.dart';
 import '../../state/trend_providers.dart';
 import '../analysis/annual_page.dart';
+import '../pending/pending_page.dart';
 import '../transactions/transaction_list_page.dart';
 import '../widgets/add_transaction_sheet.dart';
 import '../widgets/surfaces.dart';
@@ -45,6 +47,7 @@ class OverviewPage extends ConsumerWidget {
     final dueRules = ref.watch(todayDueRulesProvider);
     final currencies = ref.watch(currencyProvider);
     final baseSymbol = ref.watch(baseCurrencyProvider).symbol;
+    final pendingCount = ref.watch(pendingCountProvider);
 
     return Scaffold(
       appBar: AppBar(
@@ -68,6 +71,10 @@ class OverviewPage extends ConsumerWidget {
             if (dueRules.isNotEmpty) ...[
               const SizedBox(height: 12),
               _TodayDueBanner(rules: dueRules),
+            ],
+            if (pendingCount > 0) ...[
+              const SizedBox(height: 12),
+              _PendingBanner(count: pendingCount),
             ],
             const SizedBox(height: 14),
             _BalanceCard(
@@ -116,6 +123,55 @@ class OverviewPage extends ConsumerWidget {
             ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+/// 待整理提示条：有从银行邮件解析出的候选交易时出现，点击进入逐条确认。
+class _PendingBanner extends StatelessWidget {
+  const _PendingBanner({required this.count});
+
+  final int count;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final palette = context.palette;
+    return SlantCard(
+      accentColor: palette.primary,
+      tint: true,
+      padding: const EdgeInsets.fromLTRB(18, 12, 12, 12),
+      onTap: () => openPendingInbox(context),
+      child: Row(
+        children: [
+          Container(
+            width: 34,
+            height: 34,
+            alignment: Alignment.center,
+            decoration: BoxDecoration(
+              color: palette.cardTint,
+              borderRadius: BorderRadius.circular(10),
+            ),
+            child: Icon(
+              Icons.inbox_outlined,
+              size: 17,
+              color: palette.primaryDeep,
+            ),
+          ),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Text(
+              l10n.overviewPendingBanner('$count'),
+              style: TextStyle(
+                fontSize: 13,
+                fontWeight: FontWeight.w700,
+                color: palette.ink,
+              ),
+            ),
+          ),
+          Icon(Icons.chevron_right, size: 18, color: palette.muted),
+        ],
       ),
     );
   }

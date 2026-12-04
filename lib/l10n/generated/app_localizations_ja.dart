@@ -972,4 +972,120 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get paletteRoseStone => 'ローズストーン';
+
+  @override
+  String get pendingTitle => '未整理';
+
+  @override
+  String get pendingSubtitle => '銀行メールから解析した取引です。確認したものだけ集計に含まれます。';
+
+  @override
+  String get pendingEmpty => '未整理の記録はありません';
+
+  @override
+  String get pendingEmptyHint =>
+      '「設定 → 自動取り込み」で Gmail を接続すると、DBS の通知メールがここに表示されます。';
+
+  @override
+  String get pendingConfirm => '記帳する';
+
+  @override
+  String get pendingIgnore => '無視';
+
+  @override
+  String get pendingIgnoreAll => 'すべて無視';
+
+  @override
+  String get pendingIgnoreAllConfirm => '未整理の記録をすべて無視しますか？無視した記録は再表示されません。';
+
+  @override
+  String get pendingCheckHint => '解析の精度が低い可能性があります。確認してください';
+
+  @override
+  String get pendingParseFailed => 'メールの解析が不完全です。金額や時刻を補ってください';
+
+  @override
+  String get pendingIgnored => '無視しました';
+
+  @override
+  String get pendingConfirmed => '明細に記帳しました';
+
+  @override
+  String get pendingConfirmTitle => '記帳の確認';
+
+  @override
+  String get pendingAmountInvalid => '0 より大きい金額を入力してください';
+
+  @override
+  String pendingAccountSuffix(String last4) {
+    return '口座 ••••$last4';
+  }
+
+  @override
+  String overviewPendingBanner(String count) {
+    return '未整理 $count 件、タップして確認';
+  }
+
+  @override
+  String get settingsGmail => '自動取り込み';
+
+  @override
+  String get settingsGmailSubtitle => 'DBS メールから取引を取り込む';
+
+  @override
+  String get gmailTitle => 'Gmail 自動取り込み';
+
+  @override
+  String get gmailIntro =>
+      '直近 14 日間の DBS 通知メールを読み取り、「未整理」に入れます。確認したものだけ記帳されます。';
+
+  @override
+  String get gmailScopeNote =>
+      '読み取り専用の権限（gmail.readonly）のみを要求します。メールを変更・送信することはありません。';
+
+  @override
+  String get gmailConnect => 'Gmail に接続';
+
+  @override
+  String get gmailConnected => '接続済み';
+
+  @override
+  String get gmailNotConnected => 'Gmail 未接続';
+
+  @override
+  String get gmailDisconnect => '接続を解除';
+
+  @override
+  String get gmailSyncNow => '今すぐ同期';
+
+  @override
+  String get gmailUnsupported => 'Gmail 同期は Android と iOS のみ対応しています';
+
+  @override
+  String get gmailNotConfigured =>
+      'OAuth クライアント ID が未設定です。GmailConfig に入力して再ビルドしてください';
+
+  @override
+  String get gmailCanceled => '認証がキャンセルされました';
+
+  @override
+  String get gmailNotAuthorized => '認証が失効しました。再接続してください';
+
+  @override
+  String get gmailDisconnected => '接続を解除しました';
+
+  @override
+  String gmailPendingEntry(String count) {
+    return '未整理 $count 件';
+  }
+
+  @override
+  String gmailSyncDone(String scanned, String added, String duplicates) {
+    return '同期完了：$scanned 件を確認、新規 $added 件、重複 $duplicates 件';
+  }
+
+  @override
+  String gmailSyncFailed(String message) {
+    return '同期に失敗しました：$message';
+  }
 }

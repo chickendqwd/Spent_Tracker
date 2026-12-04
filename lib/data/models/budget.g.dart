@@ -16,15 +16,14 @@ class BudgetAdapter extends TypeAdapter<Budget> {
     final fields = <int, dynamic>{
       for (int i = 0; i < numOfFields; i++) reader.readByte(): reader.read(),
     };
-    final b = Budget(
+    return Budget(
       type: fields[0] as int,
       categoryId: fields[1] as int?,
       month: fields[2] as String,
       amount: fields[3] as int,
+      currency: fields[4] as String?,
+      autoDerived: fields[5] as bool?,
     );
-    b.currency = fields[4] as String?;
-    b.autoDerived = fields[5] as bool?;
-    return b;
   }
 
   @override

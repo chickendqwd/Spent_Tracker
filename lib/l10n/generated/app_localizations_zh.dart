@@ -969,4 +969,116 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get paletteRoseStone => '柔粉岩';
+
+  @override
+  String get pendingTitle => '待整理';
+
+  @override
+  String get pendingSubtitle => '从银行邮件解析出的交易；确认后才计入统计。';
+
+  @override
+  String get pendingEmpty => '暂无待整理';
+
+  @override
+  String get pendingEmptyHint => '在「设置 → 自动记账」连接 Gmail 后，DBS 提醒邮件会出现在这里。';
+
+  @override
+  String get pendingConfirm => '入账';
+
+  @override
+  String get pendingIgnore => '忽略';
+
+  @override
+  String get pendingIgnoreAll => '全部忽略';
+
+  @override
+  String get pendingIgnoreAllConfirm => '确定忽略全部待整理记录？被忽略的记录不会再出现。';
+
+  @override
+  String get pendingCheckHint => '解析可能不准，请核对';
+
+  @override
+  String get pendingParseFailed => '邮件解析不完整，请补全金额或时间';
+
+  @override
+  String get pendingIgnored => '已忽略';
+
+  @override
+  String get pendingConfirmed => '已记入明细';
+
+  @override
+  String get pendingConfirmTitle => '确认入账';
+
+  @override
+  String get pendingAmountInvalid => '请输入大于 0 的金额';
+
+  @override
+  String pendingAccountSuffix(String last4) {
+    return 'A/C ••••$last4';
+  }
+
+  @override
+  String overviewPendingBanner(String count) {
+    return '$count 条待整理，点此查看';
+  }
+
+  @override
+  String get settingsGmail => '自动记账';
+
+  @override
+  String get settingsGmailSubtitle => '从 DBS 邮件导入交易';
+
+  @override
+  String get gmailTitle => 'Gmail 自动记账';
+
+  @override
+  String get gmailIntro => '读取 DBS 提醒邮件（最近 14 天），解析后放进「待整理」，确认后才入账。';
+
+  @override
+  String get gmailScopeNote => '只申请只读权限（gmail.readonly），不会修改或发送邮件。';
+
+  @override
+  String get gmailConnect => '连接 Gmail';
+
+  @override
+  String get gmailConnected => '已连接';
+
+  @override
+  String get gmailNotConnected => '未连接 Gmail';
+
+  @override
+  String get gmailDisconnect => '断开连接';
+
+  @override
+  String get gmailSyncNow => '立即同步';
+
+  @override
+  String get gmailUnsupported => '当前平台不支持 Gmail 同步（仅 Android 与 iOS）';
+
+  @override
+  String get gmailNotConfigured => '尚未配置 OAuth 客户端 ID，需要在 GmailConfig 中填写后重新构建';
+
+  @override
+  String get gmailCanceled => '已取消授权';
+
+  @override
+  String get gmailNotAuthorized => '授权已失效，请重新连接';
+
+  @override
+  String get gmailDisconnected => '已断开';
+
+  @override
+  String gmailPendingEntry(String count) {
+    return '待整理 $count 条';
+  }
+
+  @override
+  String gmailSyncDone(String scanned, String added, String duplicates) {
+    return '同步完成：检查 $scanned 封，新增 $added 条，重复 $duplicates 条';
+  }
+
+  @override
+  String gmailSyncFailed(String message) {
+    return '同步失败：$message';
+  }
 }

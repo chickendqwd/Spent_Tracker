@@ -16,17 +16,15 @@ class TransactionAdapter extends TypeAdapter<Transaction> {
     final fields = <int, dynamic>{
       for (int i = 0; i < numOfFields; i++) reader.readByte(): reader.read(),
     };
-    final t = Transaction(
+    return Transaction(
       type: fields[0] as int,
       amount: fields[1] as int,
       categoryId: fields[2] as int?,
       date: fields[3] as String,
       note: fields[4] as String?,
       createdAt: fields[5] as DateTime,
-    );
-    t._currency = fields[6] as String?;
-    t.rateToSgd = fields[7] as double?;
-    return t;
+      rateToSgd: fields[7] as double?,
+    ).._currency = fields[6] as String?;
   }
 
   @override

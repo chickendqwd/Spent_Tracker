@@ -7,6 +7,7 @@ import 'package:path_provider/path_provider.dart';
 import '../models/budget.dart';
 import '../models/category.dart';
 import '../models/currency.dart';
+import '../models/pending_transaction.dart';
 import '../models/recurring_rule.dart';
 import '../models/transaction.dart';
 import '../preset_categories.dart';
@@ -29,6 +30,12 @@ class Db {
 
   /// 轻量偏好设置盒（外观模式等非业务配置）
   static late Box<dynamic> settings;
+
+  /// 待整理候选交易（key = Gmail messageId）。不参与任何统计。
+  static late Box<PendingTransaction> pendingTransactions;
+
+  /// Gmail 已处理记录（key = messageId / 业务指纹），避免重复入队。
+  static late Box<dynamic> gmailSeenIds;
 }
 
 /// 默认汇率（锚点为 SGD；SGD 自身 rate=1）。这些是手动默认值，可在「设置→货币与汇率」修改或联网更新。
@@ -79,6 +86,7 @@ Future<void> _openBoxesAndSeed() async {
     Hive.registerAdapter(BudgetAdapter());
     Hive.registerAdapter(RecurringRuleAdapter());
     Hive.registerAdapter(CurrencyAdapter());
+    Hive.registerAdapter(PendingTransactionAdapter());
   }
   Db.categories = await Hive.openBox<Category>('categories');
   Db.transactions = await Hive.openBox<Transaction>('transactions');
@@ -86,6 +94,9 @@ Future<void> _openBoxesAndSeed() async {
   Db.recurringRules = await Hive.openBox<RecurringRule>('recurring_rules');
   Db.currencies = await Hive.openBox<Currency>('currencies');
   Db.settings = await Hive.openBox('settings');
+  Db.pendingTransactions =
+      await Hive.openBox<PendingTransaction>('pending_transactions');
+  Db.gmailSeenIds = await Hive.openBox('gmail_seen_ids');
   await _seedPresetCategoriesIfNeeded();
   await _seedPresetCurrenciesIfNeeded();
   await _backfillTransactionRates();

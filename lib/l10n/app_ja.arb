@@ -1,13 +1,10 @@
 {
   "@@locale": "ja",
-
   "appTitle": "Spent_Tracker",
-
   "curSgd": "シンガポールドル",
   "curCny": "人民元",
   "curMyr": "マレーシアリンギット",
   "curJpy": "日本円",
-
   "commonCancel": "キャンセル",
   "commonSave": "保存",
   "commonDelete": "削除",
@@ -27,7 +24,6 @@
   "commonNone": "なし",
   "commonUnitEntries": "{count} 件",
   "commonOverflowMenu": "その他の操作",
-
   "navOverview": "概要",
   "navTransactions": "明細",
   "navSettings": "設定",
@@ -41,7 +37,6 @@
   "reminderNotificationBody": "ここをタップして記録しましょう",
   "quickAddExpense": "支出を記録",
   "quickAddIncome": "収入を記録",
-
   "typeExpense": "支出",
   "typeIncome": "収入",
   "budgetTypeTotal": "総予算",
@@ -49,7 +44,6 @@
   "freqWeekly": "毎週",
   "freqMonthly": "毎月",
   "freqYearly": "毎年",
-
   "weekdayMonth": "月曜日",
   "weekdayTue": "火曜日",
   "weekdayWed": "水曜日",
@@ -68,7 +62,6 @@
   "monthTitle": "{year}年{month}月",
   "yearLabel": "{year}年",
   "monthShort": "{month}月",
-
   "overviewTitle": "概要",
   "overviewAnnualTooltip": "年間レポート",
   "overviewTotalExpense": "総支出",
@@ -84,26 +77,22 @@
   "overviewRecent": "最近の記録",
   "overviewRecentEmpty": "まだ記録がありません。右下の「+」から追加しましょう",
   "overviewViewAll": "すべて表示",
-
   "trendThisWeek": "今週",
   "trendThisMonth": "今月",
   "trendThreeMonths": "直近3か月",
   "trendSixMonths": "直近6か月",
   "trendTwelveMonths": "直近12か月",
   "trendMoreRanges": "その他の期間",
-
   "rangeThisWeek": "今週",
   "rangeThisMonth": "今月",
   "rangeLastMonth": "先月",
   "rangeLast7Days": "直近7日",
   "rangeCustom": "カスタム",
-
   "transactionsTitle": "取引明細",
   "transactionsSearchHint": "メモ・カテゴリ・金額を検索",
   "transactionsAll": "すべて",
   "transactionsAllCategories": "すべてのカテゴリ",
   "transactionsNoMatch": "該当する記録がありません",
-
   "entryAddTitle": "記録する",
   "entryEditTitle": "記録を編集",
   "entryAmountEmpty": "金額を入力してください",
@@ -118,11 +107,9 @@
   "entryConfirmSave": "保存する",
   "entryOverCategoryBudget": "今月このカテゴリは予算を超えます（{amount}）",
   "entryOverTotalBudget": "今月の総支出が予算を超えます（{amount}）",
-
   "detailTitle": "記録の詳細",
   "detailDeleteTitle": "この記録を削除しますか？",
   "detailDeleteBody": "{type} {amount}。削除すると元に戻せません。",
-
   "settingsTitle": "設定",
   "settingsGroupGeneral": "一般",
   "settingsLanguage": "言語",
@@ -144,7 +131,6 @@
   "settingsExportSubtitle": "CSV / JSON バックアップを出力",
   "settingsImport": "データ取込",
   "settingsImportSubtitle": "CSV / JSON バックアップから復元（追記・重複は自動スキップ）",
-
   "languageTitle": "言語",
   "languageFollowSystem": "システムに従う",
   "languageSystemSub": "端末のシステム言語に合わせて切り替わる",
@@ -152,7 +138,6 @@
   "languageEnglish": "English",
   "languageJapanese": "日本語",
   "languageNote": "言語を切り替えると画面とプリセットカテゴリ名がすぐに更新されます。カスタムカテゴリ名やメモなど、ユーザーの入力内容はそのまま残ります。",
-
   "categoriesTitle": "カテゴリ管理",
   "categoriesExpenseTab": "支出カテゴリ",
   "categoriesIncomeTab": "収入カテゴリ",
@@ -172,7 +157,6 @@
   "categoriesCustomIconInvalid": "絵文字を1つ入力してください（最大2文字）",
   "categoriesCurrent": "現在：",
   "categoriesBelongsTo": "種別：{type}",
-
   "budgetsTitle": "予算設定",
   "budgetsCurrentMonth": "今月：{month}",
   "budgetsIntro": "金額は既定で現在の基準通貨（{name}）で入力します。予算ごとに別の通貨も選べます。予算を設定していない月は、直近に予算を設定した月を引き継ぎます。「制限なし」にしたい場合はその月の予算を削除してください。",
@@ -192,7 +176,6 @@
   "budgetsAmountLabel": "金額（{code}）",
   "budgetsInvalidAmount": "有効な金額を入力してください",
   "budgetsAddExpenseFirst": "先に支出カテゴリを追加してください",
-
   "recurringTitle": "定期記録",
   "recurringIntro": "定期ルールを設定すると、期日に概要ページへ「本日の記録待ち」バーが表示されます。タップで入力に反映し、手動で確定します（自動記録はしません）。",
   "recurringEmpty": "定期ルールはまだありません\n右下の「+」から追加",
@@ -217,7 +200,6 @@
   "recurringDescMonthly": "毎月 {day} 日",
   "recurringDescYearly": "毎年 {month} 月 {day} 日",
   "recurringNotCategorized": "未分類",
-
   "annualTitle": "年間レポート",
   "annualYearlyExpense": "年間支出",
   "annualYearlyIncome": "年間収入",
@@ -233,7 +215,6 @@
   "annualNoIncome": "この年の収入はありません",
   "annualPrevYear": "前年",
   "annualNextYear": "翌年",
-
   "currencyTitle": "通貨と為替",
   "currencyIntro": "現在の基準通貨：{name}（{code}）。すべての集計（残高・トレンド・予算・カテゴリ比率）は基準通貨で表示し、明細と詳細は各記録の通貨を保ちます。為替は「1 単位 = ? {code}」で、手動編集またはオンライン更新ができます。",
   "currencyRefresh": "為替をオンライン更新",
@@ -252,7 +233,6 @@
   "currencyEditRateTitle": "{code} の為替を修正",
   "currencyRateInputLabel": "1 {code} = ? {base}",
   "currencyPositiveRate": "正の為替を入力してください",
-
   "importTitle": "データ取込",
   "importRestore": "バックアップから復元",
   "importIntro": "本アプリが出力した CSV / JSON に対応します。取込は「追記」です。既存の記録は削除・上書きしません。種別・金額・通貨・日付・メモ・カテゴリが一致する行は重複としてスキップします。",
@@ -277,14 +257,12 @@
   "importSuccess": "取込が完了しました。明細と概要を更新済み",
   "importTip": "ヒント：先に「データ出力」で現在のデータを出力してから古いバックアップを取り込むと、操作ミスによる混乱を最小限にできます。",
   "importSelectedFile": "選択したファイル",
-
   "exportTitle": "データ出力",
   "exportCount": "全 {count} 件",
   "exportIntro": "CSV または JSON のバックアップを出力し、「ダウンロード」へ保存または共有できます。出力したファイルは「データ取込」で復元できます。",
   "exportCsv": "CSV を出力",
   "exportJson": "JSON を出力",
   "exportFailed": "出力に失敗しました：{error}",
-
   "importErrorUnsupported": "対応していないファイル形式です：{name}（.csv / .json のみ）",
   "importErrorJsonInvalid": "JSON を解析できません。ファイルが完全か確認してください",
   "importErrorJsonNotArray": "JSON バックアップは記録の配列（[...]）である必要があります",
@@ -308,5 +286,39 @@
   "paletteTerracotta": "テラコッタモダン",
   "paletteForestNoir": "フォレストノワール",
   "paletteSkyWood": "スカイ＆ウッド",
-  "paletteRoseStone": "ローズストーン"
+  "paletteRoseStone": "ローズストーン",
+  "pendingTitle": "未整理",
+  "pendingSubtitle": "銀行メールから解析した取引です。確認したものだけ集計に含まれます。",
+  "pendingEmpty": "未整理の記録はありません",
+  "pendingEmptyHint": "「設定 → 自動取り込み」で Gmail を接続すると、DBS の通知メールがここに表示されます。",
+  "pendingConfirm": "記帳する",
+  "pendingIgnore": "無視",
+  "pendingIgnoreAll": "すべて無視",
+  "pendingIgnoreAllConfirm": "未整理の記録をすべて無視しますか？無視した記録は再表示されません。",
+  "pendingCheckHint": "解析の精度が低い可能性があります。確認してください",
+  "pendingParseFailed": "メールの解析が不完全です。金額や時刻を補ってください",
+  "pendingIgnored": "無視しました",
+  "pendingConfirmed": "明細に記帳しました",
+  "pendingConfirmTitle": "記帳の確認",
+  "pendingAmountInvalid": "0 より大きい金額を入力してください",
+  "pendingAccountSuffix": "口座 ••••{last4}",
+  "overviewPendingBanner": "未整理 {count} 件、タップして確認",
+  "settingsGmail": "自動取り込み",
+  "settingsGmailSubtitle": "DBS メールから取引を取り込む",
+  "gmailTitle": "Gmail 自動取り込み",
+  "gmailIntro": "直近 14 日間の DBS 通知メールを読み取り、「未整理」に入れます。確認したものだけ記帳されます。",
+  "gmailScopeNote": "読み取り専用の権限（gmail.readonly）のみを要求します。メールを変更・送信することはありません。",
+  "gmailConnect": "Gmail に接続",
+  "gmailConnected": "接続済み",
+  "gmailNotConnected": "Gmail 未接続",
+  "gmailDisconnect": "接続を解除",
+  "gmailSyncNow": "今すぐ同期",
+  "gmailUnsupported": "Gmail 同期は Android と iOS のみ対応しています",
+  "gmailNotConfigured": "OAuth クライアント ID が未設定です。GmailConfig に入力して再ビルドしてください",
+  "gmailCanceled": "認証がキャンセルされました",
+  "gmailNotAuthorized": "認証が失効しました。再接続してください",
+  "gmailDisconnected": "接続を解除しました",
+  "gmailPendingEntry": "未整理 {count} 件",
+  "gmailSyncDone": "同期完了：{scanned} 件を確認、新規 {added} 件、重複 {duplicates} 件",
+  "gmailSyncFailed": "同期に失敗しました：{message}"
 }

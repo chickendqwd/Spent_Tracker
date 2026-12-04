@@ -1,13 +1,10 @@
 {
   "@@locale": "en",
-
   "appTitle": "Spent_Tracker",
-
   "curSgd": "Singapore dollar",
   "curCny": "Chinese yuan",
   "curMyr": "Malaysian ringgit",
   "curJpy": "Japanese yen",
-
   "commonCancel": "Cancel",
   "commonSave": "Save",
   "commonDelete": "Delete",
@@ -27,7 +24,6 @@
   "commonNone": "None",
   "commonUnitEntries": "{count} entries",
   "commonOverflowMenu": "More actions",
-
   "navOverview": "Overview",
   "navTransactions": "Details",
   "navSettings": "Settings",
@@ -37,11 +33,10 @@
   "reminderEnable": "Enable reminder",
   "reminderTimeLabel": "Reminder time",
   "reminderPickTime": "Pick reminder time",
-  "reminderNotificationTitle": "You haven\u2019t logged today",
+  "reminderNotificationTitle": "You haven’t logged today",
   "reminderNotificationBody": "Tap here to add an entry and keep the habit",
   "quickAddExpense": "Add expense",
   "quickAddIncome": "Add income",
-
   "typeExpense": "Expense",
   "typeIncome": "Income",
   "budgetTypeTotal": "Total budget",
@@ -49,7 +44,6 @@
   "freqWeekly": "Weekly",
   "freqMonthly": "Monthly",
   "freqYearly": "Yearly",
-
   "weekdayMonth": "Mon",
   "weekdayTue": "Tue",
   "weekdayWed": "Wed",
@@ -68,7 +62,6 @@
   "monthTitle": "{year}/{month}",
   "yearLabel": "{year}",
   "monthShort": "Month {month}",
-
   "overviewTitle": "Overview",
   "overviewAnnualTooltip": "Annual report",
   "overviewTotalExpense": "Total spent",
@@ -84,26 +77,22 @@
   "overviewRecent": "Recent entries",
   "overviewRecentEmpty": "Nothing here yet — tap “+” to add an entry",
   "overviewViewAll": "View all",
-
   "trendThisWeek": "This week",
   "trendThisMonth": "This month",
   "trendThreeMonths": "Last 3M",
   "trendSixMonths": "Last 6M",
   "trendTwelveMonths": "Last 12M",
   "trendMoreRanges": "More ranges",
-
   "rangeThisWeek": "This week",
   "rangeThisMonth": "This month",
   "rangeLastMonth": "Last month",
   "rangeLast7Days": "Last 7D",
   "rangeCustom": "Custom",
-
   "transactionsTitle": "Transactions",
   "transactionsSearchHint": "Search note, category or amount",
   "transactionsAll": "All",
   "transactionsAllCategories": "All categories",
   "transactionsNoMatch": "No matching entries",
-
   "entryAddTitle": "Add entry",
   "entryEditTitle": "Edit entry",
   "entryAmountEmpty": "Please enter an amount",
@@ -118,11 +107,9 @@
   "entryConfirmSave": "Save",
   "entryOverCategoryBudget": "This expense will exceed the category budget ({amount})",
   "entryOverTotalBudget": "This expense will exceed the monthly budget ({amount})",
-
   "detailTitle": "Entry details",
   "detailDeleteTitle": "Delete this entry?",
   "detailDeleteBody": "{type} {amount} — this cannot be undone.",
-
   "settingsTitle": "Settings",
   "settingsGroupGeneral": "General",
   "settingsLanguage": "Language",
@@ -144,7 +131,6 @@
   "settingsExportSubtitle": "Export CSV / JSON backup",
   "settingsImport": "Import data",
   "settingsImportSubtitle": "Restore from CSV / JSON (append, duplicates skipped)",
-
   "languageTitle": "Language",
   "languageFollowSystem": "Follow system",
   "languageSystemSub": "Match the language of your device",
@@ -152,7 +138,6 @@
   "languageEnglish": "English",
   "languageJapanese": "日本語",
   "languageNote": "Interface and preset category names update immediately; custom category names, notes and other user content stay as written.",
-
   "categoriesTitle": "Categories",
   "categoriesExpenseTab": "Expense",
   "categoriesIncomeTab": "Income",
@@ -172,7 +157,6 @@
   "categoriesCustomIconInvalid": "Enter one emoji (up to 2 characters)",
   "categoriesCurrent": "Current:",
   "categoriesBelongsTo": "Type: {type}",
-
   "budgetsTitle": "Budgets",
   "budgetsCurrentMonth": "Current month: {month}",
   "budgetsIntro": "Amounts default to the current base currency ({name}); each budget can also use its own currency. A month without an explicit budget inherits the most recent month that has one; delete that month's budget to mean “no limit”.",
@@ -192,7 +176,6 @@
   "budgetsAmountLabel": "Amount ({code})",
   "budgetsInvalidAmount": "Please enter a valid amount",
   "budgetsAddExpenseFirst": "Add an expense category first",
-
   "recurringTitle": "Recurring entries",
   "recurringIntro": "When a rule is due, a “due today” banner appears on the overview page; tap to prefill and confirm manually (nothing is booked automatically).",
   "recurringEmpty": "No recurring rules yet\nTap “+” to add one",
@@ -217,7 +200,6 @@
   "recurringDescMonthly": "Day {day} each month",
   "recurringDescYearly": "Every year on {month}/{day}",
   "recurringNotCategorized": "Uncategorized",
-
   "annualTitle": "Annual report",
   "annualYearlyExpense": "Spent",
   "annualYearlyIncome": "Income",
@@ -233,7 +215,6 @@
   "annualNoIncome": "No income this year",
   "annualPrevYear": "Previous year",
   "annualNextYear": "Next year",
-
   "currencyTitle": "Currency & rates",
   "currencyIntro": "Base currency: {name} ({code}). All aggregates (balance, trend, budgets, category shares) use the base currency; lists and details keep each entry's own currency. Rates are shown as “1 unit = ? {code}” and can be edited or fetched online.",
   "currencyRefresh": "Fetch rates online",
@@ -252,7 +233,6 @@
   "currencyEditRateTitle": "Edit {code} rate",
   "currencyRateInputLabel": "1 {code} = ? {base}",
   "currencyPositiveRate": "Enter a positive rate",
-
   "importTitle": "Import data",
   "importRestore": "Restore from a backup",
   "importIntro": "CSV / JSON exported by this app is supported. Import appends: existing entries are never deleted or overwritten; rows matching on type, amount, currency, date, note and category are skipped as duplicates.",
@@ -277,14 +257,12 @@
   "importSuccess": "Import finished — lists and overview refreshed",
   "importTip": "Tip: export the current data first, then import the old backup, to keep mistakes to a minimum.",
   "importSelectedFile": "Selected file",
-
   "exportTitle": "Export data",
   "exportCount": "{count} entries",
   "exportIntro": "Export a CSV or JSON backup, save it to Downloads or share it. The file can be restored from Import data.",
   "exportCsv": "Export CSV",
   "exportJson": "Export JSON",
   "exportFailed": "Export failed: {error}",
-
   "importErrorUnsupported": "Unsupported file type: {name} (only .csv / .json)",
   "importErrorJsonInvalid": "The JSON could not be parsed; check that the file is complete",
   "importErrorJsonNotArray": "A JSON backup must be an array of entries ([...])",
@@ -308,5 +286,39 @@
   "paletteTerracotta": "Terracotta modern",
   "paletteForestNoir": "Forest noir",
   "paletteSkyWood": "Sky & wood",
-  "paletteRoseStone": "Rose stone"
+  "paletteRoseStone": "Rose stone",
+  "pendingTitle": "Pending",
+  "pendingSubtitle": "Transactions parsed from bank emails. They only count after you confirm.",
+  "pendingEmpty": "Nothing to review",
+  "pendingEmptyHint": "Connect Gmail under Settings → Auto-import and DBS alerts will show up here.",
+  "pendingConfirm": "Add to ledger",
+  "pendingIgnore": "Ignore",
+  "pendingIgnoreAll": "Ignore all",
+  "pendingIgnoreAllConfirm": "Ignore every pending item? Ignored items will not appear again.",
+  "pendingCheckHint": "Parsed with low confidence — please check",
+  "pendingParseFailed": "This email was parsed incompletely — fill in the missing amount or time",
+  "pendingIgnored": "Ignored",
+  "pendingConfirmed": "Added to your ledger",
+  "pendingConfirmTitle": "Confirm transaction",
+  "pendingAmountInvalid": "Enter an amount greater than 0",
+  "pendingAccountSuffix": "A/C ••••{last4}",
+  "overviewPendingBanner": "{count} pending, tap to review",
+  "settingsGmail": "Auto-import",
+  "settingsGmailSubtitle": "Import transactions from DBS emails",
+  "gmailTitle": "Gmail auto-import",
+  "gmailIntro": "Reads DBS alert emails from the last 14 days and puts them in the pending inbox. Nothing is recorded until you confirm.",
+  "gmailScopeNote": "Requests read-only access (gmail.readonly); your mail is never modified or sent.",
+  "gmailConnect": "Connect Gmail",
+  "gmailConnected": "Connected",
+  "gmailNotConnected": "Gmail not connected",
+  "gmailDisconnect": "Disconnect",
+  "gmailSyncNow": "Sync now",
+  "gmailUnsupported": "Gmail sync is only available on Android and iOS",
+  "gmailNotConfigured": "No OAuth client ID configured; fill it in GmailConfig and rebuild",
+  "gmailCanceled": "Authorization canceled",
+  "gmailNotAuthorized": "Authorization expired, please reconnect",
+  "gmailDisconnected": "Disconnected",
+  "gmailPendingEntry": "{count} pending",
+  "gmailSyncDone": "Sync complete: {scanned} checked, {added} new, {duplicates} duplicates",
+  "gmailSyncFailed": "Sync failed: {message}"
 }

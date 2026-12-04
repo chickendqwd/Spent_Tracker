@@ -8,6 +8,7 @@ import 'budget_settings_page.dart';
 import 'categories_page.dart';
 import 'currency_page.dart';
 import 'export_page.dart';
+import 'gmail_page.dart';
 import 'import_page.dart';
 import 'language_page.dart';
 import 'palette_page.dart';
@@ -86,6 +87,14 @@ class SettingsPage extends StatelessWidget {
                     MaterialPageRoute(
                       builder: (_) => const RecurringRulesPage(),
                     ),
+                  ),
+                ),
+                _Entry(
+                  icon: Icons.mark_email_unread_outlined,
+                  title: l10n.settingsGmail,
+                  subtitle: l10n.settingsGmailSubtitle,
+                  onTap: () => Navigator.of(context).push(
+                    MaterialPageRoute(builder: (_) => const GmailPage()),
                   ),
                 ),
               ],

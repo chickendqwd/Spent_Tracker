@@ -992,4 +992,124 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get paletteRoseStone => 'Rose stone';
+
+  @override
+  String get pendingTitle => 'Pending';
+
+  @override
+  String get pendingSubtitle =>
+      'Transactions parsed from bank emails. They only count after you confirm.';
+
+  @override
+  String get pendingEmpty => 'Nothing to review';
+
+  @override
+  String get pendingEmptyHint =>
+      'Connect Gmail under Settings → Auto-import and DBS alerts will show up here.';
+
+  @override
+  String get pendingConfirm => 'Add to ledger';
+
+  @override
+  String get pendingIgnore => 'Ignore';
+
+  @override
+  String get pendingIgnoreAll => 'Ignore all';
+
+  @override
+  String get pendingIgnoreAllConfirm =>
+      'Ignore every pending item? Ignored items will not appear again.';
+
+  @override
+  String get pendingCheckHint => 'Parsed with low confidence — please check';
+
+  @override
+  String get pendingParseFailed =>
+      'This email was parsed incompletely — fill in the missing amount or time';
+
+  @override
+  String get pendingIgnored => 'Ignored';
+
+  @override
+  String get pendingConfirmed => 'Added to your ledger';
+
+  @override
+  String get pendingConfirmTitle => 'Confirm transaction';
+
+  @override
+  String get pendingAmountInvalid => 'Enter an amount greater than 0';
+
+  @override
+  String pendingAccountSuffix(String last4) {
+    return 'A/C ••••$last4';
+  }
+
+  @override
+  String overviewPendingBanner(String count) {
+    return '$count pending, tap to review';
+  }
+
+  @override
+  String get settingsGmail => 'Auto-import';
+
+  @override
+  String get settingsGmailSubtitle => 'Import transactions from DBS emails';
+
+  @override
+  String get gmailTitle => 'Gmail auto-import';
+
+  @override
+  String get gmailIntro =>
+      'Reads DBS alert emails from the last 14 days and puts them in the pending inbox. Nothing is recorded until you confirm.';
+
+  @override
+  String get gmailScopeNote =>
+      'Requests read-only access (gmail.readonly); your mail is never modified or sent.';
+
+  @override
+  String get gmailConnect => 'Connect Gmail';
+
+  @override
+  String get gmailConnected => 'Connected';
+
+  @override
+  String get gmailNotConnected => 'Gmail not connected';
+
+  @override
+  String get gmailDisconnect => 'Disconnect';
+
+  @override
+  String get gmailSyncNow => 'Sync now';
+
+  @override
+  String get gmailUnsupported =>
+      'Gmail sync is only available on Android and iOS';
+
+  @override
+  String get gmailNotConfigured =>
+      'No OAuth client ID configured; fill it in GmailConfig and rebuild';
+
+  @override
+  String get gmailCanceled => 'Authorization canceled';
+
+  @override
+  String get gmailNotAuthorized => 'Authorization expired, please reconnect';
+
+  @override
+  String get gmailDisconnected => 'Disconnected';
+
+  @override
+  String gmailPendingEntry(String count) {
+    return '$count pending';
+  }
+
+  @override
+  String gmailSyncDone(String scanned, String added, String duplicates) {
+    return 'Sync complete: $scanned checked, $added new, $duplicates duplicates';
+  }
+
+  @override
+  String gmailSyncFailed(String message) {
+    return 'Sync failed: $message';
+  }
 }

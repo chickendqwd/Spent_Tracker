@@ -1821,6 +1821,210 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'柔粉岩'**
   String get paletteRoseStone;
+
+  /// No description provided for @pendingTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'待整理'**
+  String get pendingTitle;
+
+  /// No description provided for @pendingSubtitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'从银行邮件解析出的交易；确认后才计入统计。'**
+  String get pendingSubtitle;
+
+  /// No description provided for @pendingEmpty.
+  ///
+  /// In zh, this message translates to:
+  /// **'暂无待整理'**
+  String get pendingEmpty;
+
+  /// No description provided for @pendingEmptyHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'在「设置 → 自动记账」连接 Gmail 后，DBS 提醒邮件会出现在这里。'**
+  String get pendingEmptyHint;
+
+  /// No description provided for @pendingConfirm.
+  ///
+  /// In zh, this message translates to:
+  /// **'入账'**
+  String get pendingConfirm;
+
+  /// No description provided for @pendingIgnore.
+  ///
+  /// In zh, this message translates to:
+  /// **'忽略'**
+  String get pendingIgnore;
+
+  /// No description provided for @pendingIgnoreAll.
+  ///
+  /// In zh, this message translates to:
+  /// **'全部忽略'**
+  String get pendingIgnoreAll;
+
+  /// No description provided for @pendingIgnoreAllConfirm.
+  ///
+  /// In zh, this message translates to:
+  /// **'确定忽略全部待整理记录？被忽略的记录不会再出现。'**
+  String get pendingIgnoreAllConfirm;
+
+  /// No description provided for @pendingCheckHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'解析可能不准，请核对'**
+  String get pendingCheckHint;
+
+  /// No description provided for @pendingParseFailed.
+  ///
+  /// In zh, this message translates to:
+  /// **'邮件解析不完整，请补全金额或时间'**
+  String get pendingParseFailed;
+
+  /// No description provided for @pendingIgnored.
+  ///
+  /// In zh, this message translates to:
+  /// **'已忽略'**
+  String get pendingIgnored;
+
+  /// No description provided for @pendingConfirmed.
+  ///
+  /// In zh, this message translates to:
+  /// **'已记入明细'**
+  String get pendingConfirmed;
+
+  /// No description provided for @pendingConfirmTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'确认入账'**
+  String get pendingConfirmTitle;
+
+  /// No description provided for @pendingAmountInvalid.
+  ///
+  /// In zh, this message translates to:
+  /// **'请输入大于 0 的金额'**
+  String get pendingAmountInvalid;
+
+  /// No description provided for @pendingAccountSuffix.
+  ///
+  /// In zh, this message translates to:
+  /// **'A/C ••••{last4}'**
+  String pendingAccountSuffix(String last4);
+
+  /// No description provided for @overviewPendingBanner.
+  ///
+  /// In zh, this message translates to:
+  /// **'{count} 条待整理，点此查看'**
+  String overviewPendingBanner(String count);
+
+  /// No description provided for @settingsGmail.
+  ///
+  /// In zh, this message translates to:
+  /// **'自动记账'**
+  String get settingsGmail;
+
+  /// No description provided for @settingsGmailSubtitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'从 DBS 邮件导入交易'**
+  String get settingsGmailSubtitle;
+
+  /// No description provided for @gmailTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'Gmail 自动记账'**
+  String get gmailTitle;
+
+  /// No description provided for @gmailIntro.
+  ///
+  /// In zh, this message translates to:
+  /// **'读取 DBS 提醒邮件（最近 14 天），解析后放进「待整理」，确认后才入账。'**
+  String get gmailIntro;
+
+  /// No description provided for @gmailScopeNote.
+  ///
+  /// In zh, this message translates to:
+  /// **'只申请只读权限（gmail.readonly），不会修改或发送邮件。'**
+  String get gmailScopeNote;
+
+  /// No description provided for @gmailConnect.
+  ///
+  /// In zh, this message translates to:
+  /// **'连接 Gmail'**
+  String get gmailConnect;
+
+  /// No description provided for @gmailConnected.
+  ///
+  /// In zh, this message translates to:
+  /// **'已连接'**
+  String get gmailConnected;
+
+  /// No description provided for @gmailNotConnected.
+  ///
+  /// In zh, this message translates to:
+  /// **'未连接 Gmail'**
+  String get gmailNotConnected;
+
+  /// No description provided for @gmailDisconnect.
+  ///
+  /// In zh, this message translates to:
+  /// **'断开连接'**
+  String get gmailDisconnect;
+
+  /// No description provided for @gmailSyncNow.
+  ///
+  /// In zh, this message translates to:
+  /// **'立即同步'**
+  String get gmailSyncNow;
+
+  /// No description provided for @gmailUnsupported.
+  ///
+  /// In zh, this message translates to:
+  /// **'当前平台不支持 Gmail 同步（仅 Android 与 iOS）'**
+  String get gmailUnsupported;
+
+  /// No description provided for @gmailNotConfigured.
+  ///
+  /// In zh, this message translates to:
+  /// **'尚未配置 OAuth 客户端 ID，需要在 GmailConfig 中填写后重新构建'**
+  String get gmailNotConfigured;
+
+  /// No description provided for @gmailCanceled.
+  ///
+  /// In zh, this message translates to:
+  /// **'已取消授权'**
+  String get gmailCanceled;
+
+  /// No description provided for @gmailNotAuthorized.
+  ///
+  /// In zh, this message translates to:
+  /// **'授权已失效，请重新连接'**
+  String get gmailNotAuthorized;
+
+  /// No description provided for @gmailDisconnected.
+  ///
+  /// In zh, this message translates to:
+  /// **'已断开'**
+  String get gmailDisconnected;
+
+  /// No description provided for @gmailPendingEntry.
+  ///
+  /// In zh, this message translates to:
+  /// **'待整理 {count} 条'**
+  String gmailPendingEntry(String count);
+
+  /// No description provided for @gmailSyncDone.
+  ///
+  /// In zh, this message translates to:
+  /// **'同步完成：检查 {scanned} 封，新增 {added} 条，重复 {duplicates} 条'**
+  String gmailSyncDone(String scanned, String added, String duplicates);
+
+  /// No description provided for @gmailSyncFailed.
+  ///
+  /// In zh, this message translates to:
+  /// **'同步失败：{message}'**
+  String gmailSyncFailed(String message);
 }
 
 class _AppLocalizationsDelegate

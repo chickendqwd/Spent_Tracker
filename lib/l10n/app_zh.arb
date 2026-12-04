@@ -662,5 +662,80 @@
   "paletteTerracotta": "陶土现代",
   "paletteForestNoir": "森林香",
   "paletteSkyWood": "晴空木",
-  "paletteRoseStone": "柔粉岩"
+  "paletteRoseStone": "柔粉岩",
+  "pendingTitle": "待整理",
+  "pendingSubtitle": "从银行邮件解析出的交易；确认后才计入统计。",
+  "pendingEmpty": "暂无待整理",
+  "pendingEmptyHint": "在「设置 → 自动记账」连接 Gmail 后，DBS 提醒邮件会出现在这里。",
+  "pendingConfirm": "入账",
+  "pendingIgnore": "忽略",
+  "pendingIgnoreAll": "全部忽略",
+  "pendingIgnoreAllConfirm": "确定忽略全部待整理记录？被忽略的记录不会再出现。",
+  "pendingCheckHint": "解析可能不准，请核对",
+  "pendingParseFailed": "邮件解析不完整，请补全金额或时间",
+  "pendingIgnored": "已忽略",
+  "pendingConfirmed": "已记入明细",
+  "pendingConfirmTitle": "确认入账",
+  "pendingAmountInvalid": "请输入大于 0 的金额",
+  "pendingAccountSuffix": "A/C ••••{last4}",
+  "overviewPendingBanner": "{count} 条待整理，点此查看",
+  "settingsGmail": "自动记账",
+  "settingsGmailSubtitle": "从 DBS 邮件导入交易",
+  "gmailTitle": "Gmail 自动记账",
+  "gmailIntro": "读取 DBS 提醒邮件（最近 14 天），解析后放进「待整理」，确认后才入账。",
+  "gmailScopeNote": "只申请只读权限（gmail.readonly），不会修改或发送邮件。",
+  "gmailConnect": "连接 Gmail",
+  "gmailConnected": "已连接",
+  "gmailNotConnected": "未连接 Gmail",
+  "gmailDisconnect": "断开连接",
+  "gmailSyncNow": "立即同步",
+  "gmailUnsupported": "当前平台不支持 Gmail 同步（仅 Android 与 iOS）",
+  "gmailNotConfigured": "尚未配置 OAuth 客户端 ID，需要在 GmailConfig 中填写后重新构建",
+  "gmailCanceled": "已取消授权",
+  "gmailNotAuthorized": "授权已失效，请重新连接",
+  "gmailDisconnected": "已断开",
+  "gmailPendingEntry": "待整理 {count} 条",
+  "gmailSyncDone": "同步完成：检查 {scanned} 封，新增 {added} 条，重复 {duplicates} 条",
+  "gmailSyncFailed": "同步失败：{message}",
+  "@pendingAccountSuffix": {
+    "placeholders": {
+      "last4": {
+        "type": "String"
+      }
+    }
+  },
+  "@overviewPendingBanner": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "@gmailPendingEntry": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "@gmailSyncDone": {
+    "placeholders": {
+      "scanned": {
+        "type": "String"
+      },
+      "added": {
+        "type": "String"
+      },
+      "duplicates": {
+        "type": "String"
+      }
+    }
+  },
+  "@gmailSyncFailed": {
+    "placeholders": {
+      "message": {
+        "type": "String"
+      }
+    }
+  }
 }
