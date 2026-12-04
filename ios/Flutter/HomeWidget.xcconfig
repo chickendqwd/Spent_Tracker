@@ -1,0 +1,3 @@
+// 小组件 target 的构建设置：只从 Flutter 生成的文件继承版本号与配置，
+// 不写死版本，避免与主 App 版本不一致。
+#include? "Generated.xcconfig"

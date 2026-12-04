@@ -1,38 +1,29 @@
 # SpentTrackerWidget（iOS 主屏小组件）
 
-本目录的 Swift 源码已写好，但 **Windows 上没有 Xcode，无法编译，也未自动改 `Runner.xcodeproj/project.pbxproj`**。
-需要在 Mac 上用 Xcode 完成工程集成后才能编译验证。
+Swift 源码与 Xcode 工程集成均已就绪，由 GitHub Actions（`macos-latest`）编译验证；
+本机是 Windows，无法本地编译。
 
-## App Group 标识（必须与 Dart 侧一致）
+## 已完成的工程集成
 
-```
-group.com.spenttracker.spent_tracker
-```
-
-## Mac / Xcode 收尾步骤
-
-1. 用 Xcode 打开 `ios/Runner.xcworkspace`。
-2. **File → New → Target… → Widget Extension**：
-   - Product Name 填 `SpentTrackerWidget`；
-   - 取消勾选 “Include Configuration App Intent”，语言选 Swift；
-   - 创建时若提示 Activate scheme，选 **Activate**。
-3. 删除 Xcode 自动生成的模板 Swift 文件，把本目录的
-   `SpentTrackerWidget.swift` 拖入该 target（勾选 target  membership）。
-4. 开启 App Group：
-   - 主 App target（Runner）→ Signing & Capabilities → **+ Capability → App Groups**，
-     添加 `group.com.spenttracker.spent_tracker`；
-   - Widget target 同样添加同一个 App Group。
-   - 两个 target 的 Provisioning Profile 需包含该 App Group（个人免费账号可能受限，
-     你当前走 iLoader/SideStore 自签，需确认其支持共享容器）。
-5. 确认 Widget target 的 `supportedFamilies` 为 small / medium（源码已设）。
-6. 真机运行 Runner，回到桌面添加小组件，记一笔账后观察数字是否刷新。
+- Target：`SpentTrackerWidget`（WidgetKit extension，small / medium）
+- Bundle ID：`com.spenttracker.spentTracker.SpentTrackerWidget`
+- 目录：`ios/SpentTrackerWidget/`（`Widget.swift` 视图与读数据，`WidgetBundle.swift` 入口，`Info.plist`）
+- App Group：`group.com.spenttracker.spent_tracker`
+  - 主 App：`ios/Runner/Runner.entitlements`
+  - 小组件：`ios/SpentTrackerWidget.entitlements`
+- 小组件 target 的构建设置来自 `ios/Flutter/HomeWidget.xcconfig`（只 include `Generated.xcconfig`，版本号跟随 Flutter）
+- Runner 的 Build Phases 已加入 `Embed Foundation Extensions`
 
 ## 数据链路
 
 主 App（Dart）通过 `home_widget` 把整份快照 JSON 写入 App Group 的
 `UserDefaults`（key = `widget_data`），并调用 `HomeWidget.updateWidget`
-触发 `WidgetCenter` 刷新；本 Extension 只读该 JSON 并渲染，不做任何浮点运算。
+触发刷新；本 Extension 只读该 JSON 并渲染，不做浮点运算。
 
-> 若 `home_widget` 在 iOS 上未自动触发刷新，确认主 App 已调用
-> `HomeWidget.setAppGroupId("group.com.spenttracker.spent_tracker")`
-> （`WidgetService.init()` 已做）。
+## 仍需注意：真机启用受签名限制
+
+在真机上让小组件真正读到数据，需要 **App Group 权限**，免费 Apple ID（Personal Team）
+签不了 App Group；用 SideStore 免费证书自签时，小组件会显示占位内容。
+要真正启用，需要付费 Apple Developer Program 账号（$99/年）后重新签名。
+
+本仓库只保证「工程结构正确、能编译」；真机效果未验证。
